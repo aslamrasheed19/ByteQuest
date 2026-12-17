@@ -15,7 +15,7 @@ Tested on Ubuntu 22.04 Desktop with Python 3, GTK 3, WebKitGTK 4.0, G++ and Bubb
 
 ```sh
 sudo apt update
-sudo apt install python3 python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.0 g++ bubblewrap util-linux
+sudo apt install python3 python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.0 g++ bubblewrap util-linux libespeak-ng1 espeak-ng-data
 ```
 
 On releases that package WebKitGTK 4.1, substitute `gir1.2-webkit2-4.1` for `gir1.2-webkit2-4.0`.
@@ -40,6 +40,15 @@ Search for **ByteQuest** in Applications. Keep the folder in place. Rerun the in
 - Press **Run code** to see the starter print Hi. Replace just Hi inside the quotes with Hello, World! and press **Check answer**.
 - Continue to **Your first input**. Edit the Input field to try your own name. The checker provides separate inputs when grading.
 - For more repetition, open **Practice → Output lab**. Switch languages to repeat an exercise with different syntax.
+
+## Meet the speaking Byte
+
+- Tap Byte in the landscape to make the robot jump and share a tip. Open **Byte’s playground** to change values and see a Python or C++ example run one step at a time. Try printing a message, adding two numbers, counting through a loop or searching a list. Use **Back**, **Step**, **Play** and **Pause** to control the demonstration. The playground illustrates prepared examples independently of your editor.
+- Byte reads tasks, hints and quiz questions aloud and gives spoken feedback. Select **Listen** to hear the current lesson and explanation. Select **Stop** or press Escape to interrupt speech. Escape also dismisses dialogs.
+- The speaker button opens **Sound & motion**. Choose Bright, Calm or Robot, preview the voice, adjust volume, or switch automatic speech, sound effects and animation on or off separately. Settings are saved with your progress. Automatic speech and effects start enabled at 55% volume.
+- An original eight-bar background theme starts with the first click or keypress. Soft chords and a light melody loop at 76 BPM. Music starts at 22% of master volume and automatically fades down while Byte speaks. Use **Background music** and **Music level** in the speaker menu to change it independently.
+- Original synthesized tones accompany taps, runs, hints, retries, correct answers and milestones. Completing a challenge triggers a burst of color. The app respects the system preference for reduced motion when WebKit reports it.
+- Speech uses the local eSpeak NG library. Web Audio plays both voice and effects. Text lessons still work without speech packages. No microphone, cloud speech service or downloaded recordings are required.
 
 ## Features
 
@@ -83,6 +92,7 @@ The checker compares text after trimming outer whitespace. It tests sample cases
 
 - `bytequest.py` starts the desktop app, saves progress and runs code.
 - `index.html`, `material.css` and `app.js` implement the screens, quizzes, tutor, editor and rewards.
+- `play.js` handles the playground, sound effects, playback and reactions. `voice.py` generates offline speech.
 - `scene.js` and `icon.svg` draw the artwork locally.
 - `course.json` holds the first eight guided worlds followed by the eight drill groups. Each language entry contains starter code, solution, original fragment and replacement fragment. Keep lesson order stable because progress uses numeric positions.
 - `install.sh` registers a per-user launcher. Remove `~/.local/share/applications/local.bytequest.Learn.desktop` to unregister it when using the default data directory.

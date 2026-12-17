@@ -6,3 +6,47 @@ nav{gap:4px}nav button,.primary,.secondary,button,.switch,.switch button,.chip{b
 @keyframes hop{50%{transform:translateY(-12px) rotate(6deg)}}
 @media(max-width:995px){nav button{padding:0 10px}.switch button{padding:8px 11px}.primary{padding:11px 15px}.hero p{max-width:62%}.hero{height:186px}.bar{height:68px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* Byte's playground and audio settings */
+.sound,.labIcon{padding:0;width:38px;height:38px;display:grid;place-items:center;background:#25443f;color:#96f6d6;border-radius:50%}
+.labLink{background:linear-gradient(120deg,#30305b,#212c46);border:1px solid #454770;color:#ecedff}
+.labLink small{display:block;margin-top:4px;color:#bdc3ea}.labIcon{background:#c3b6ff;color:#272453}
+.jump{position:absolute;left:70%;top:5%;height:78%;width:16%;padding:0;align-items:flex-start;background:none!important}
+.jump span{font-size:12px;padding:5px 10px;background:#f4fffd;color:#153c37;border-radius:14px 14px 14px 3px;box-shadow:0 3px #224b6780;animation:drift 3s infinite ease-in-out;white-space:nowrap}
+.jump:disabled span{opacity:0}.hero .jump:hover span{background:#fff3ac}
+aside .avatar{cursor:pointer}.lesson .listen{margin-left:auto;font-size:13px;padding:9px 12px;color:#adffdd}
+.demo{font-size:14px;background:#343358;color:#dbd6ff}
+.talking .lesson .avatar,.talking .popup .avatar{animation:say .42s ease-in-out infinite alternate}
+.talking .listen{background:#28574b;color:#c0ffe4}
+@keyframes say{to{transform:translateY(-4px) rotate(4deg);box-shadow:0 0 0 4px #86ffcf36}}
+@keyframes drift{50%{transform:translateY(4px)}}
+.spark{position:fixed;width:8px;height:9px;pointer-events:none;z-index:30}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:50;padding:15px 22px;color:#162628;background:#dcf8ea;border-radius:18px;box-shadow:0 4px 24px #0006;text-align:center}
+.popup{max-height:94vh;overflow:auto}.prefs,.lab{width:100%}.prefs label{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #344749}
+.prefs input[type=checkbox]{appearance:none;width:44px;height:25px;background:#435257;border-radius:20px;cursor:pointer}
+.prefs input[type=checkbox]:after{content:"";display:block;background:#ecffff;width:17px;height:17px;border-radius:50%;margin:4px}
+.prefs input:checked{background:#69dfbc}.prefs input:checked:after{margin-left:23px;background:#13382b}
+.prefs input[type=range]{accent-color:#76f3c9;width:45%}
+.prefs select,.lab input{background:#101a20;color:#dbf3ff;padding:8px 10px;font:inherit;border-radius:10px;border:1px solid #496169}
+.prefs .line{margin-top:15px}
+.playground{max-width:550px;position:relative;text-align:left;padding:26px;background:radial-gradient(ellipse at top left,#36395f,transparent 55%),#192529}
+.playground .avatar{width:64px;height:64px;float:left;margin:0 16px 12px 0}
+.playground p{margin:8px 0 20px}.playground .flex{clear:both}
+.modes{padding:5px;gap:3px;border-radius:24px;background:#0f1b22}.modes button{flex:1;color:#c2cbd3}.modes .selected{background:#c6bcff;color:#292547}
+.inputRow{margin:16px 0}.lab label{display:flex;flex:1;align-items:center;gap:10px;color:#cdd9e3}
+.lab input{flex:1;min-width:0}.stage{padding:16px;background:#0e1921;border-radius:18px;margin-bottom:18px}
+.stage pre{font-size:19px;padding:6px 0;background:none;color:#ffda86}
+.cells{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:20px 0}
+.cells b{min-width:36px;padding:12px 9px;text-align:center;background:#243640;border-radius:10px;font:18px Ubuntu Mono,monospace;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+.cells .focusCell{color:#0d352e;background:#89f3cd;box-shadow:0 4px 0 #38a589;animation:hop .38s ease-out}
+.stage p{margin:0;min-height:48px;color:#dfedff}.controls button{flex:1}.controls{gap:6px}
+.still *{animation:none!important;transition:none!important}
+@media(max-width:900px){nav button{padding:0 7px}.stats{gap:6px}.sound{width:32px;height:32px}.lesson .listen{padding:8px}.lesson .avatar{width:46px;height:46px}.jump span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.glints{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.glints:before,.glints:after{content:"";position:absolute;left:56%;top:18%;width:4px;height:4px;background:#fff9bc;box-shadow:52px 70px #acffef,183px 40px #fff,120px -13px #affff1,213px -5px #fff8b9,-30px 104px #fff09d;animation:glow 2.4s infinite alternate ease-in-out}
+.glints:after{top:32%;left:48%;animation-delay:-1.4s}
+@keyframes glow{0%{opacity:.12;transform:translateY(5px)}100%{opacity:1;transform:translateY(-4px)}}
+.talking .popup canvas{cursor:pointer}
+.prefs select{appearance:none;-webkit-appearance:none;color:#13382b;background:#bcf2dd;padding:9px 32px 9px 14px;cursor:pointer}
+.prefs label:has(select){position:relative}
+.prefs label:has(select):after{content:"▾";position:absolute;right:12px;color:#13382b;pointer-events:none}

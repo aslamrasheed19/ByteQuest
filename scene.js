@@ -1,4 +1,4 @@
-function draw(canvas,portrait=false,w=0){
+function draw(canvas,portrait=false,w=0,jump=0,blink=false){
  let c=canvas.getContext('2d'),seed=52+w,rand=()=> (seed=seed*16807%2147483647)/2147483647
  function r(x,y,a,b,color){c.fillStyle=color;c.fillRect(Math.floor(x),Math.floor(y),a,b)}
  function bot(x,y){
@@ -27,6 +27,6 @@ function draw(canvas,portrait=false,w=0){
  for(let x of [123,140,151,178,267,279,292,301])tree(x,69,18+rand()*35,'#0c283f')
  for(let x=182;x<300;x++){let y=59+Math.max(0,214-x)*.48+Math.sin(x*.18)*1.6+rand()*2;r(x,y,1,32,'#102339');r(x,y,1,Math.floor(5+rand()*7),'#1d4951');r(x,y,1,Math.floor(2+rand()*4),'#17927c');r(x,y,1,2,'#53dab0');if(rand()<.17)r(x,y-2,1,2,'#64f7b1')}
  r(255,32,1,28,'#d9e4d9');r(256,32,11,7,'#ff9153');r(263,34,8,7,'#f96c4c');r(259,34,3,3,'#ffebad')
- c.save();c.translate(218,20);c.scale(2,2);bot(0,0);c.restore()
+ c.save();c.translate(218,20-jump);c.scale(2,2);bot(0,0);if(blink){r(6,8,1,1,"#0c1d32");r(9,8,1,1,"#0c1d32")}c.restore()
  canvas.style.filter='hue-rotate('+w*27+'deg)'
 }

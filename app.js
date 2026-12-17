@@ -1,5 +1,7 @@
 const $=s=>document.querySelector(s),post=d=>window.webkit.messageHandlers.game.postMessage(JSON.stringify(d)),save=()=>post({op:'save',state:S})
 const paths={
+ speaker:'M3 9H7L13 4V20L7 15H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19',
+ mute:'M3 9H7L13 4V20L7 15H3ZM16 9L22 15M22 9L16 15',
  Learn:'M3 5Q7 3 12 6Q17 3 21 5V20Q17 18 12 21Q7 18 3 20ZM12 6V21',
  Practice:'M7 8L2 12L7 16M17 8L22 12L17 16M14 4L10 20',
  Achievements:'M6 3H18V10A6 6 0 0 1 6 10ZM6 5H2Q2 12 6 12M18 5H22Q22 12 18 12M12 16V21M7 21H17',
@@ -20,19 +22,19 @@ const meter=(n,m)=>`<div class="meter"><div style="width:${Math.min(100,n/m*100)
 function day(offset){let d=new Date(today+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10)}
 function init([course,state,date]){
  B=course.slice(8);W=course.slice(0,8); L=course.flatMap(w=>w.lessons);today=date
- S={lang:'py',done:{},draft:{},days:{},...state};lang=S.lang;home()
+ S={music:true,musicVolume:22,effects:true,narrate:true,voice:'bright',volume:55,motion:true,lang:'py',done:{},draft:{},days:{},...state};lang=S.lang;document.body.classList.toggle('still',!S.motion);home()
 }
 function bar(){
  xp=Object.keys(S.done).reduce((x,k)=>x+points(Number(k.replace(/\D/g,''))),0)
  streak=0;while(S.days[day((S.days[today]?0:-1)-streak)])streak++
- $('header').innerHTML=`<div class="bar"><div class="brand"><img src="icon.svg"><div>Byte<span>Quest</span></div></div><nav>${['Learn','Practice','Achievements'].map(p=>`<button class="${page===p?'active':''}" onclick="home('${p}')">${icon(p)}${p}</button>`).join('')}</nav><div class="stats"><span class="orange" title="Day streak">${icon('fire')} ${streak}</span><span class="gold">${icon('xp')} ${xp} XP</span></div></div>`
+ $('header').innerHTML=`<div class="bar"><div class="brand"><img src="icon.svg"><div>Byte<span>Quest</span></div></div><nav>${['Learn','Practice','Achievements'].map(p=>`<button class="${page===p?'active':''}" onclick="home('${p}')">${icon(p)}${p}</button>`).join('')}</nav><div class="stats"><button class="sound" aria-label="Sound and motion settings" title="Sound and motion" onclick="soundPanel()">${icon(S.volume&&(S.effects||S.narrate||(S.music&&S.musicVolume))?'speaker':'mute')}</button><span class="orange" title="Day streak">${icon('fire')} ${streak}</span><span class="gold">${icon('xp')} ${xp} XP</span></div></div>`
 }
 function toggle(){return `<div class="switch">${Object.keys(langs).map(k=>`<button onclick="switchTo('${k}')" class="${lang===k?'selected':''}">${k==='py'?'<svg viewBox="0 0 24 24"><path fill="#62afff" d="M5 9V4Q5 1 12 1T19 4V12H9Q5 12 5 17H3Q0 17 0 12T3 7H12V6H5"/><path fill="#ffd45c" d="M19 15V20Q19 23 12 23T5 20V16Q5 13 9 13H20V7H21Q24 7 24 12T21 17H12V18H19"/><circle cx="9" cy="4" r="1"/><circle cx="15" cy="20" r="1"/></svg>':'<svg viewBox="0 0 24 24"><path fill="#528ad3" d="M12 0L23 6V18L12 24L1 18V6Z"/><text x="3" y="15" fill="white" font-size="10" font-weight="bold">C++</text></svg>'}${langs[k]}</button>`).join('')}</div>`}
 function switchTo(k){S.lang=lang=k;save();home(page)}
 function rail(){
  let start=(new Date(today).getUTCDay()+6)%7,n=Object.keys(S.days[today]||{}).length,level=Math.floor(xp/100)
  return `<aside><div class="card"><div class="flex">${robot}<div><div class="label">Level ${level+1}</div><h3>${['Code Rookie','Bug Hunter','Code Explorer','Logic Builder','Puzzle Solver','Algorithm Ace'][Math.min(5,Math.floor(level/2))]}</h3></div></div>${meter(xp%100,100)}<div class="line"><small>${xp%100} / 100 XP</small><small>Level ${level+2}</small></div></div>
- <button class="block" onclick="coach()"><span class="mint">${icon("chat")}</span><span class="grow">Ask Byte<small style="display:block;margin-top:4px">Your offline coding buddy</small></span>${icon("right")}</button><div class="card"><div class="line"><h2>Daily quests</h2><span class="mint">${icon('target')}</span></div>${[['Learn','Solve a lesson',1,'#63bbff'],['terminal','Solve 3 lessons',3,'#b598ff'],['star','Solve 5 lessons',5,'#ffca57']].map(([k,title,m,color])=>`<div class="flex quest"><div class="tile" style="background:${color}18;color:${color}">${icon(k)}</div><div class="grow"><div class="line">${title}<small>${Math.min(n,m)}/${m}</small></div>${meter(n,m)}</div></div>`).join('')}</div>
+ <button class="block labLink" onclick="launchLab()"><span class="labIcon">${icon('play')}</span><span class="grow">Byte’s playground<small>Step through code visually</small></span>${icon('right')}</button><button class="block" onclick="coach()"><span class="mint">${icon("chat")}</span><span class="grow">Ask Byte<small style="display:block;margin-top:4px">Your offline coding buddy</small></span>${icon("right")}</button><div class="card"><div class="line"><h2>Daily quests</h2><span class="mint">${icon('target')}</span></div>${[['Learn','Solve a lesson',1,'#63bbff'],['terminal','Solve 3 lessons',3,'#b598ff'],['star','Solve 5 lessons',5,'#ffca57']].map(([k,title,m,color])=>`<div class="flex quest"><div class="tile" style="background:${color}18;color:${color}">${icon(k)}</div><div class="grow"><div class="line">${title}<small>${Math.min(n,m)}/${m}</small></div>${meter(n,m)}</div></div>`).join('')}</div>
  <div class="card"><div class="line"><h2>Day streak</h2><div class="stats orange"><span>${icon('fire')} ${streak}</span></div></div><div class="week">${[...'MTWTFSS'].map((d,i)=>`<div class="day ${i===start?'today':''} ${S.days[day(i-start)]?'hit':''}">${d}<div>${S.days[day(i-start)]?icon('check'):''}</div></div>`).join('')}</div><p class="dim small" style="margin-top:16px">${n?'Come back tomorrow to keep it going!':streak?'Solve a lesson to keep your streak.':'Solve a lesson to start your streak.'}</p></div></aside>`
 }
 function home(p='Learn',w=-1){
@@ -44,23 +46,29 @@ function home(p='Learn',w=-1){
  let main=$('main')
  if(p==='Learn'){
  main.innerHTML=`<div class="layout"><div><div class="line heading"><h1>Learning path</h1>${toggle()}</div>
- <div class="hero"><canvas width="300" height="76"></canvas><div class="label">World ${String(selected+1).padStart(2,'0')} &nbsp; / &nbsp; 08</div><h2>${a.title}</h2><p>${a.desc}</p><div class="flex">${meter(count,5)} ${count} / 5 steps</div></div>
+ <div class="hero"><span class="glints" aria-hidden="true"></span><canvas width="300" height="76"></canvas><button class="jump" title="Tap Byte for a tip" aria-label="Tap Byte for a tip" onclick="meetByte()"><span>Tap me!</span></button><div class="label">World ${String(selected+1).padStart(2,'0')} &nbsp; / &nbsp; 08</div><h2>${a.title}</h2><p>${a.desc}</p><div class="flex">${meter(count,5)} ${count} / 5 steps</div></div>
  <div class="path">${a.lessons.map((l,j)=>{
  let i=selected*5+j,status=passed(i)?'done':cur===i?'current':'locked'
  return `<button class="row ${status}" onclick="openLesson(${i})"><span class="tile">${icon(passed(i)?'check':['terminal','keyboard','chat','math','Achievements'][j])}</span><span class="grow"><span class="label">${j===4?'Milestone':'Step '+(j+1)}</span><h3>${l.title}</h3></span><span class="reward">${icon('xp')} ${points(i)} XP</span>${cur===i?`<span class="primary flex">${S.draft[id(i)]!==undefined?'Resume':'Start'} ${icon('right')}</span>`:icon(passed(i)?'right':'lock')}</button>`}).join('')}</div>
  <h2 style="margin:24px 0 16px">All worlds</h2>${W.map((v,j)=>`<button class="block" onclick="home('Learn',${j})"><span class="dim">0${j+1}</span><span class="grow">${v.title}<p class="dim small">${v.desc}</p></span>${icon(j>world?'lock':j<world||cur<0?'check':'right')}</button>`).join('')}</div>${rail()}</div>`
  draw($('.hero canvas'),false,selected);draw($('.avatar'),true)
+ $('.avatar').onclick=coach
  }else if(p==='Practice'){
  main.innerHTML=`<div class="page"><div class="line"><h1>Practice</h1>${toggle()}</div><p class="dim">Choose any drill or replay a solved step. Practice counts toward your streak and daily quests. XP is awarded once.</p>${bank()}<h2 style="margin:26px 0 14px">Path review</h2>${L.slice(0,40).map((l,i)=>passed(i)?`<button class="block" onclick="openLesson(${i})">${icon('reset')}<span class="grow">${l.title}</span><small>${W[Math.floor(i/5)].title}</small></button>`:'').join('')||`<div class="card"><h2>Your first challenge awaits</h2><p style="margin:15px 0">Solve Hello, World! to add it to your practice list.</p><button class="primary" onclick="home();openLesson(0)">Start learning ${icon('right')}</button></div>`}</div>`
+ draw($('.page .avatar'),true)
  }else{
  let total=Object.keys(S.done).length
  let badges=[['First spark','Solve your first step',total>=1],['Bilingual','Solve a step in each language',["py","cpp"].every(k=>Object.keys(S.done).some(v=>v.startsWith(k)))],['On fire','Learn for 3 days in a row',Object.keys(S.days).some(d=>[1,2].every(n=>S.days[new Date(+new Date(d)-n*86400000).toISOString().slice(0,10)]))],['Centurion','Earn 100 XP',xp>=100],...Object.keys(langs).flatMap(k=>W.map((a,j)=>[a.title,langs[k]+' · Complete world '+(j+1),S.done[k+(j*5+4)]]))]
  main.innerHTML=`<div class="page"><h1>Achievements</h1><p class="dim">${badges.filter(b=>b[2]).length} of ${badges.length} badges earned · ${total} / 320 problems solved</p><div class="badge">${badges.map(([title,desc,ok])=>`<div class="card flex ${ok?'':'locked'}"><div class="tile">${icon(ok?'Achievements':'lock')}</div><div><h3>${title}</h3><small>${desc}</small></div></div>`).join('')}</div></div>`
  }
 }
-function closePop(){$('#modal').innerHTML=''}
+function closePop(){pauseLab();silence();$('#modal').innerHTML=''}
 function pop(title,msg,buttons){
+ pauseLab();silence()
  $('#modal').innerHTML=`<div class="overlay"><div class="card popup">${robot}<h2>${title}</h2><p>${msg}</p><div class="flex">${buttons}</div></div></div>`;draw($('.popup canvas'),true)
+ const avatar=$('.popup canvas')
+ avatar.title='Stop speech'
+ avatar.onclick=silence
 }
 let group=-1,feedback='',review=false
 function bank(){
@@ -85,6 +93,7 @@ function filterBank(q){
 function coach(){
  let n=next()
  pop("Hi, I’m Byte!",n===-1?'You finished the path! Try the interview problems in Practice.':`Let’s try “${L[n].title}”. ${n===0?'I’ll walk you through your first line of code.':'Start with the example, then change the code. Ask me for a hint whenever you get stuck.'}`,`<button class="secondary" onclick="closePop()">Later</button><button class="primary" onclick="${n<0?"home('Practice')":'openLesson('+n+')'}">${n<0?'Practice':'Let’s go'}</button>`)
+ say('Hi, I am Byte! '+$('.popup p').innerText)
 }
 function guide(l){return l.guide[0]+' '+(l.guide[lang==='py'?1:2]||'')}
 function help(mode){
@@ -97,6 +106,7 @@ function help(mode){
  if(mode===3)msg=`Here is one way to solve it. Try writing it yourself, then explain each line aloud.<pre>${esc(s[1])}</pre>`
  if(mode===4)msg=`The program receives <pre>${esc(l.tests[0][0]||'(no input)')}</pre>It should display <pre>${esc(l.tests[0][1]||'(empty)')}</pre>Run code tries your own input. Check answer tries all ${l.tests.length} examples and tests.`
  $('#reply').innerHTML=msg
+ effect('hint');say(mode===3?'Here is one solution. Try explaining each line aloud.':$('#reply').innerText)
  $('#reply').scrollIntoView({block:'nearest'})
 }
 function openLesson(i){
@@ -106,8 +116,9 @@ function openLesson(i){
  let l=L[i],s=l[lang],code=review?s[0]:S.draft[key]??s[0]
  $('main').innerHTML=`<div class="line" style="margin:18px 0"><button onclick="back()">${icon('back')} ${page==='Practice'?'Practice':'Learning path'}</button><span class="chip">${passed(i)?'Review':'+'+points(i)+' XP'}</span></div>
  <div class="lesson"><section class="card"><div class="label">${i<40?W[Math.floor(i/5)].title+' · Step '+(i%5+1):'Practice · '+langs[lang]}</div><h1>${l.title}</h1><p>${esc(l.task)}</p>
- <div class="flex" style="margin:18px 0 9px">${robot}<div><b>Byte</b><br><small>Offline tutor</small></div></div><div id="reply">${esc(guide(l))}</div>
+ <div class="flex" style="margin:18px 0 9px">${robot}<div><b>Byte</b><br><small>Offline tutor</small></div><button class="listen secondary" onclick="lessonVoice()">▶ Listen</button></div><div id="reply">${esc(guide(l))}</div>
  <div class="choices">${['Explain','Hint','Check my mistake','Solution','Example'].map((v,j)=>`<button onclick="help(${j})">${v}</button>`).join('')}</div>
+ <button class="demo" onclick="launchLab(index===4?1:index>=10&&index<15?2:index>=20&&index<40?3:0)">${icon('play')} Byte’s playground</button>
  <h3>Expected output</h3><pre>${esc(l.tests[0][1])}</pre></section>
  <section class="card editor"><div class="line pad"><b>${icon('terminal')} &nbsp; ${langs[lang]} &nbsp; <small>main.${lang}</small></b><button class="dim" onclick="resetCode()">${icon('reset')} Reset</button></div>
  <textarea spellcheck="false" autocapitalize="off" id="code" aria-label="Code editor" rows="${Math.min(17,Math.max(7,code.split('\n').length+1))}"></textarea>
@@ -121,6 +132,7 @@ function openLesson(i){
  if(e.key==='Enter'&&e.ctrlKey){e.preventDefault();run(false)}
  }
  window.scrollTo(0,0)
+ effect('start');say(l.title+'. '+l.task)
 }
 function back(){if(busy)return;home(page,index<40?Math.floor(index/5):-1);if(page==='Practice'&&group>=0)document.querySelector('#library details[open]')?.scrollIntoView()}
 function resetCode(){
@@ -129,7 +141,7 @@ function resetCode(){
 function restore(){closePop();$('#code').value=L[index][lang][0];$('#code').oninput()}
 function run(check){
  if(busy)return
- busy=true;checking=check
+ silence();effect('run');busy=true;checking=check
  $('#code').readOnly=true
  $('#result').innerHTML='<span class="mint">Byte is running your code…</span>'
  document.querySelectorAll('.tools button').forEach(b=>b.disabled=true)
@@ -141,12 +153,15 @@ function finish([res,date]){
  let l=L[index],r=$('#result'),fail=res.findIndex((v,j)=>v.error!==undefined||checking&&v.out!==l.tests[j][1].trim()),item=res[Math.max(0,fail)]
  feedback=''
  if(item.error!==undefined){
+ effect('retry');say('Let’s fix this. Click Ask Byte for a clue.')
  feedback=item.error
  r.innerHTML=`<b class="bad">Let’s fix this</b><pre>${esc(item.error)}</pre><button class="secondary" onclick="help(2)">Ask Byte</button>`
  }else if(!checking){
+ effect('step')
  r.innerHTML=`<b>Output</b><pre>${esc(item.out||'(empty)')}</pre><small>Press Check answer when you’re ready.</small>`
  feedback=item.out===l.tests[0][1]?'Looks like the sample! Check your answer to try every test.':'Compare the output with the example for the same input. Try Check answer to see the first difference.'
  }else if(fail>=0){
+ effect('retry');say('Almost! Compare your output with the expected result.')
  feedback=`For ${l.tests[fail][0]||'no input'}, I expected “${l.tests[fail][1]}” but saw “${item.out.slice(0,100)}”. ${fail?'Make sure your code works for different inputs.':'Check the exact spelling, punctuation and spaces.'}`
  r.innerHTML=`<b class="bad">Test ${fail+1} of ${l.tests.length} needs a change</b><pre>Input    ${esc(l.tests[fail][0]||'(none)')}\nExpected ${esc(l.tests[fail][1]||'(empty)')}\nYours    ${esc(item.out||'(empty)')}</pre><button class="secondary" onclick="help(2)">Ask Byte</button>`
  }else{
@@ -155,6 +170,8 @@ function finish([res,date]){
  r.innerHTML=`<b class="good">All ${res.length} tests passed!</b>`
  let advance=index<39&&page==='Learn',milestone=index<40&&index%5===4
  pop(index===39?'Path complete!':milestone?'World complete!':first?'You did it!':'Great practice!',`${award?'+'+award+' XP · ':''}${streak} day streak<br>${milestone?'You earned the '+W[Math.floor(index/5)].title+' badge.':index===0?'You just made the computer speak. Next, let’s make it listen.':'All tests passed. Nice work!'}`,`<button class="secondary" onclick="closePop()">Review</button><button class="primary" onclick="${advance?'openLesson('+(index+1)+')':'home(page)'}">${advance?'Next step':page} ${icon('right')}</button>`)
+ effect(milestone?'badge':'done');burst()
+ say(milestone?'World complete! You earned a new badge.':award?'Well done! You earned '+award+' experience points.':'Nice practice! All tests passed.')
  return
  }
  r.scrollIntoView({block:'nearest'})
@@ -227,10 +244,14 @@ function quiz(i){
  let q=qs[i],answers=[1,2,3],a=Math.floor(Math.random()*3)
  answers.push(...answers.splice(0,a))
  pop('Question '+(i+1)+' / '+qs.length,esc(q[0]),'<div style="width:100%">'+answers.map(j=>`<button class="block" onclick="answer(${i},${j})">${esc(q[j])}</button>`).join('')+'<button onclick="closePop()">Back to practice</button></div>')
+ say(q[0])
 }
 function answer(i,j){
  let q=questions()[i]
  if(j===1){S.quiz[id(i)]=true;save()}
  pop(j===1?'Correct!':'Let’s review',`<b>${esc(q[1])}</b><br>${esc(q[4])}`,`<button class="secondary" onclick="home('Practice')">Finish</button><button class="primary" onclick="${j!==1?'quiz('+i+')':i===39?"home('Practice')":'quiz('+(i+1)+')'}">${j!==1?'Retry':i===39?'Done':'Next'}</button>`)
+ effect(j===1?'done':'retry')
+ if(j===1)burst()
+ say((j===1?'Correct! ':'Let’s review. ')+q[4])
 }
 post({op:'load'})

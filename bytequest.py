@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-import gi, json, tempfile, subprocess, threading, sys
+import base64, gi, json, tempfile, subprocess, threading, sys
 from pathlib import Path
 from datetime import date
 gi.require_version('Gtk','3.0')
@@ -74,6 +74,18 @@ def activate(app):
             tmp=DATA.with_suffix('.tmp')
             tmp.write_text(json.dumps(d['state']))
             tmp.replace(DATA)
+        elif d['op']=='speak':
+            def render():
+                try:
+                    audio = subprocess.run(
+                        [sys.executable, str(ROOT/'voice.py'), d['style']],
+                        input=d['text'][:650].encode(), capture_output=True,
+                        check=True, timeout=5)
+                    pcm = base64.b64encode(audio.stdout).decode('ascii')
+                except (OSError, subprocess.SubprocessError):
+                    pcm = ''
+                GLib.idle_add(send, 'playSpeech', [d['serial'], pcm])
+            threading.Thread(target=render,daemon=True).start()
         elif d['op']=='run':
             def work():
                 try:r=execute(d['lang'],d['code'],d['inputs'])
@@ -85,7 +97,9 @@ def activate(app):
     view.load_uri((ROOT/'index.html').as_uri())
     win.add(view)
     win.show_all()
-    if win.get_screen().get_height()<880:win.maximize()
+    monitor = win.get_display().get_monitor_at_window(win.get_window())
+    if monitor and monitor.get_workarea().height < 880:
+        win.maximize()
 if __name__=='__main__':
     app=Gtk.Application(application_id='local.bytequest.Learn')
     app.connect('activate',activate)
