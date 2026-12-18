@@ -20,9 +20,13 @@ const robot='<canvas class="avatar" width="24" height="24"></canvas>',langs={py:
 let B,W,L,S,today,page='Learn',selected=-1,index=-1,busy=false,checking=false,lang,key,xp,streak
 const meter=(n,m)=>`<div class="meter"><div style="width:${Math.min(100,n/m*100)}%"></div></div>`,id=i=>lang+i,passed=i=>!!S.done[id(i)],points=i=>i>=40?10:10+5*Math.floor(i/5)+(i%5===4?10:0),next=()=>L.slice(0,40).findIndex((_,i)=>!passed(i))
 function day(offset){let d=new Date(today+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10)}
-function init([course,state,date]){
+let neuralReady=false
+function init([course,state,date,available=false]){
+ neuralReady=available
  B=course.slice(8);W=course.slice(0,8); L=course.flatMap(w=>w.lessons);today=date
- S={music:true,musicVolume:22,effects:true,narrate:true,voice:'bright',volume:55,motion:true,lang:'py',done:{},draft:{},days:{},...state};lang=S.lang;document.body.classList.toggle('still',!S.motion);home()
+ S={speed:1,music:true,musicVolume:22,effects:true,narrate:true,volume:55,motion:true,lang:'py',done:{},draft:{},days:{},...state}
+ delete S.voice
+ lang=S.lang;document.body.classList.toggle('still',!S.motion);home()
 }
 function bar(){
  xp=Object.keys(S.done).reduce((x,k)=>x+points(Number(k.replace(/\D/g,''))),0)

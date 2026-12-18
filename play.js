@@ -1,5 +1,7 @@
 // Sound is synthesized locally. No network or pre-recorded samples.
 let audio, master, speech, serial=0, speaking=false, voiceUnavailable=false
+const playing = new Set()
+let queuedUntil=0
 const tunes={
  tap:[587], start:[392,587,784], run:[440,659], hint:[659,880,988],
  retry:[392,330], done:[523,659,784,1047], badge:[523,659,784,988,1047,1319,1568],
@@ -37,21 +39,24 @@ function talking(on){
 }
 function silence(){
  serial++
- if(speech){speech.onended=null;speech.stop();speech=null}
+ if(speaking)post({op:'stopSpeech'})
+ for(const source of playing){source.onended=null;source.stop()}
+ playing.clear();speech=null;queuedUntil=0
  talking(false)
 }
 function say(text,manual=false){
  silence()
  if(!manual&&(!S.narrate||voiceUnavailable))return
+ if(!neuralReady){if(manual)notice('Run install_voice.py and reopen ByteQuest to enable speech.');return}
  if(!S.volume){if(manual)notice('Turn up the volume in Sound settings.');return}
  if(!soundEngine())return
  talking(true)
- post({op:'speak',serial,style:S.voice,text:text.replaceAll('C++','C plus plus').replaceAll('cout','C out').replaceAll('cin','C in').replaceAll('==',' equals ').replaceAll('<<',' sends ').replaceAll('>>',' reads ').slice(0,650)})
+ post({op:'speak',serial,speed:S.speed,text:text.slice(0,650)})
 }
-function playSpeech([ticket,pcm]){
+function playSpeech([ticket,pcm,last=true]){
  if(ticket!==serial)return
  voiceUnavailable=!pcm
- if(!pcm){talking(false);notice('For offline voice, install libespeak-ng1 and espeak-ng-data.');return}
+ if(!pcm){talking(false);notice('Speech unavailable. Check the voice pack and try Listen again.');return}
  const bytes=atob(pcm),buffer=audio.createBuffer(1,bytes.length/2,22050),out=buffer.getChannelData(0)
  for(let i=0;i<out.length;i++){
   let n=bytes.charCodeAt(i*2)+256*bytes.charCodeAt(i*2+1)
@@ -59,8 +64,15 @@ function playSpeech([ticket,pcm]){
  }
  speech=audio.createBufferSource()
  speech.buffer=buffer;speech.connect(master)
- speech.onended=()=>{if(ticket===serial){speech=null;talking(false)}}
- speech.start()
+ const source=speech
+ playing.add(source)
+ source.onended=()=>{
+  playing.delete(source)
+  if(last&&ticket===serial){speech=null;talking(false)}
+ }
+ const start=Math.max(audio.currentTime+.015,queuedUntil)
+ source.start(start)
+ queuedUntil=start+buffer.duration+.075
 }
 function notice(msg){
  document.querySelector('.toast')?.remove()
@@ -70,10 +82,10 @@ function notice(msg){
 function setOption(k,v){
  S[k]=v;save()
  if(master)master.gain.value=S.volume/100
- if(!S.volume||k==='narrate'||k==='voice')silence()
+ if(!S.volume||k==='narrate')silence()
  document.body.classList.toggle('still',!S.motion)
  if(['volume','music','musicVolume'].includes(k))syncMusic()
- if(k==='voice')preview()
+ if(k==='speed'){silence();preview()}
  if(k==='effects'&&v)effect('coin')
  bar()
 }
@@ -83,9 +95,9 @@ function preview(){
 }
 function soundPanel(){
  silence()
- pop('Sound & motion','Choose how Byte guides you.',`<div class="prefs">
+ pop('Sound & motion',neuralReady?'ByteQuest 1.0 · Natural English voice':'ByteQuest 1.0 · Run install_voice.py for speech.',`<div class="prefs">
  ${[['effects','Sound effects'],['music','Background music'],['narrate','Automatic speech'],['motion','Animations']].map(([k,v])=>`<label>${v}<input type="checkbox" ${S[k]?'checked':''} onchange="setOption('${k}',this.checked)"></label>`).join('')}
- <label>Byte’s voice<select onchange="setOption('voice',this.value)">${['bright','calm','robot'].map(v=>`<option value="${v}" ${v===S.voice?'selected':''}>${v[0].toUpperCase()+v.slice(1)}</option>`).join('')}</select></label>
+ ${neuralReady?`<label>Speech speed<select onchange="setOption('speed',+this.value)">${[.85,1,1.15].map(n=>`<option value="${n}" ${n===S.speed?'selected':''}>${n}×</option>`).join('')}</select></label>`:''}
  <label>Music level<input type="range" min="0" max="100" value="${S.musicVolume}" oninput="setOption('musicVolume',+this.value)"></label>
  <label>Master volume<input type="range" min="0" max="100" value="${S.volume}" oninput="setOption('volume',+this.value)" onchange="effect('coin')"></label>
  <div class="line"><button class="secondary listen" onclick="preview()">▶ Listen</button><button class="primary" onclick="closePop()">Done</button></div></div>`)

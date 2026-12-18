@@ -2,6 +2,9 @@
 import base64, gi, json, tempfile, subprocess, threading, sys
 from pathlib import Path
 from datetime import date
+from functools import lru_cache
+from install_voice import PACK
+from narration import NeuralVoice, phrases
 gi.require_version('Gtk','3.0')
 try:
     gi.require_version('WebKit2','4.1')
@@ -51,7 +54,7 @@ def activate(app):
     if app.get_active_window():
         app.get_active_window().present()
         return
-    win=Gtk.ApplicationWindow(application=app,title='ByteQuest')
+    win=Gtk.ApplicationWindow(application=app,title='ByteQuest 1.0')
     win.set_icon_from_file(str(ROOT/'icon.svg'))
     win.set_default_size(1190,825)
     win.set_size_request(790,550)
@@ -60,6 +63,48 @@ def activate(app):
     def send(name,value):
         view.evaluate_javascript(name+'('+json.dumps(value)+')',-1,None,None,None,None)
         return False
+    neural = (PACK/'ready').is_file()
+    voice_lock = threading.Lock()
+    current = [None]
+    model = None
+
+    def warm_up():
+        nonlocal model
+        with voice_lock:
+            try:
+                model = NeuralVoice(PACK)
+            except Exception as error:
+                print('Voice pack unavailable:', type(error).__name__, file=sys.stderr)
+
+    if neural:
+        threading.Thread(target=warm_up).start()
+
+    @lru_cache(maxsize=20)
+    def render_line(line, speed):
+        return model.render(line, speed)
+
+    def narrate(request):
+        ticket = request['serial']
+        with voice_lock:
+            if current[0] != ticket:
+                return
+            try:
+                speed = max(.8, min(1.25, float(request.get('speed', 1))))
+                lines = list(phrases(request['text']))
+                if model is None or not lines:
+                    raise ValueError('No voice or readable words')
+                for i, line in enumerate(lines):
+                    if current[0] != ticket:
+                        return
+                    chunk = render_line(line, speed)
+                    if not chunk:
+                        raise ValueError('Silent speech')
+                    pcm = base64.b64encode(chunk).decode('ascii')
+                    GLib.idle_add(send, 'playSpeech', [ticket, pcm, i+1 == len(lines)])
+            except Exception as error:
+                print('Speech failed:', type(error).__name__, file=sys.stderr)
+                GLib.idle_add(send, 'playSpeech', [ticket, '', True])
+
     def receive(_,result):
         d=json.loads(result.get_js_value().to_string())
         if d['op']=='load':
@@ -68,30 +113,27 @@ def activate(app):
             except json.JSONDecodeError:
                 DATA.rename(DATA.with_suffix('.damaged-'+str(GLib.get_real_time())))
                 state={}
-            send('init',[course,state,date.today().isoformat()])
+            send('init',[course,state,date.today().isoformat(),neural])
         elif d['op']=='save':
             DATA.parent.mkdir(parents=True,exist_ok=True)
             tmp=DATA.with_suffix('.tmp')
             tmp.write_text(json.dumps(d['state']))
             tmp.replace(DATA)
+        elif d['op']=='stopSpeech':
+            current[0] = None
         elif d['op']=='speak':
-            def render():
-                try:
-                    audio = subprocess.run(
-                        [sys.executable, str(ROOT/'voice.py'), d['style']],
-                        input=d['text'][:650].encode(), capture_output=True,
-                        check=True, timeout=5)
-                    pcm = base64.b64encode(audio.stdout).decode('ascii')
-                except (OSError, subprocess.SubprocessError):
-                    pcm = ''
-                GLib.idle_add(send, 'playSpeech', [d['serial'], pcm])
-            threading.Thread(target=render,daemon=True).start()
+            current[0] = d['serial']
+            threading.Thread(target=narrate, args=(d,)).start()
         elif d['op']=='run':
             def work():
                 try:r=execute(d['lang'],d['code'],d['inputs'])
                 except Exception as e:r=[{'error':str(e)}]
                 GLib.idle_add(send,'finish',[r,date.today().isoformat()])
             threading.Thread(target=work,daemon=True).start()
+    def stop_voice(*_):
+        current[0] = None
+
+    win.connect('destroy', stop_voice)
     manager.register_script_message_handler('game')
     manager.connect('script-message-received::game',receive)
     view.load_uri((ROOT/'index.html').as_uri())

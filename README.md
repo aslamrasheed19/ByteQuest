@@ -1,4 +1,4 @@
-# ByteQuest
+# ByteQuest v1.0
 
 A small offline Ubuntu game for learning Python 3 and C++17. Start by printing a message, learn to read input and progress to coding interview problems. Byte, a pixel-art robot, helps you along the way.
 
@@ -15,18 +15,26 @@ Tested on Ubuntu 22.04 Desktop with Python 3, GTK 3, WebKitGTK 4.0, G++ and Bubb
 
 ```sh
 sudo apt update
-sudo apt install python3 python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.0 g++ bubblewrap util-linux libespeak-ng1 espeak-ng-data
+sudo apt install python3 python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.0 g++ bubblewrap util-linux python3-pip python3-numpy
 ```
 
 On releases that package WebKitGTK 4.1, substitute `gir1.2-webkit2-4.1` for `gir1.2-webkit2-4.0`.
 
-3. Launch the game as your regular user.
+3. Set up Byte’s natural English voice once while online. Run this as your regular user. You can skip this step for text-only lessons with music and effects.
+
+```sh
+/usr/bin/python3 install_voice.py
+```
+
+The installer downloads the [Piper Lessac medium English model](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models), checks its SHA-256 hash, installs the [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) runtime into a private folder, and tests speech. The combined download is about 82 MB on Ubuntu 22.04 x86-64. It uses about 122 MiB installed. The model card is included with the downloaded voice. A Python version change may require rerunning the installer.
+
+4. Launch the game as your regular user.
 
 ```sh
 /usr/bin/python3 bytequest.py
 ```
 
-4. Optionally register the current folder with the Ubuntu applications menu.
+5. Optionally register the current folder with the Ubuntu applications menu.
 
 ```sh
 sh install.sh
@@ -45,10 +53,10 @@ Search for **ByteQuest** in Applications. Keep the folder in place. Rerun the in
 
 - Tap Byte in the landscape to make the robot jump and share a tip. Open **Byte’s playground** to change values and see a Python or C++ example run one step at a time. Try printing a message, adding two numbers, counting through a loop or searching a list. Use **Back**, **Step**, **Play** and **Pause** to control the demonstration. The playground illustrates prepared examples independently of your editor.
 - Byte reads tasks, hints and quiz questions aloud and gives spoken feedback. Select **Listen** to hear the current lesson and explanation. Select **Stop** or press Escape to interrupt speech. Escape also dismisses dialogs.
-- The speaker button opens **Sound & motion**. Choose Bright, Calm or Robot, preview the voice, adjust volume, or switch automatic speech, sound effects and animation on or off separately. Settings are saved with your progress. Automatic speech and effects start enabled at 55% volume.
+- The speaker button opens **Sound & motion**. Choose 0.85×, 1× or 1.15× speech speed, preview the voice, adjust volume, or switch automatic speech, sound effects and animation on or off separately. Settings are saved with your progress. Automatic speech and effects start enabled at 55% volume.
 - An original eight-bar background theme starts with the first click or keypress. Soft chords and a light melody loop at 76 BPM. Music starts at 22% of master volume and automatically fades down while Byte speaks. Use **Background music** and **Music level** in the speaker menu to change it independently.
 - Original synthesized tones accompany taps, runs, hints, retries, correct answers and milestones. Completing a challenge triggers a burst of color. The app respects the system preference for reduced motion when WebKit reports it.
-- Speech uses the local eSpeak NG library. Web Audio plays both voice and effects. Text lessons still work without speech packages. No microphone, cloud speech service or downloaded recordings are required.
+- Speech uses Piper neural synthesis on the CPU. Byte buffers longer explanations sentence by sentence and reads common coding symbols as words. Web Audio plays both voice and effects. Text lessons still work without speech packages. After setup, speech runs locally with no microphone or cloud service.
 
 ## Features
 
@@ -92,7 +100,7 @@ The checker compares text after trimming outer whitespace. It tests sample cases
 
 - `bytequest.py` starts the desktop app, saves progress and runs code.
 - `index.html`, `material.css` and `app.js` implement the screens, quizzes, tutor, editor and rewards.
-- `play.js` handles the playground, sound effects, playback and reactions. `voice.py` generates offline speech.
+- `play.js` handles the playground, sound effects, playback and reactions. `install_voice.py` sets up the neural model and `narration.py` prepares phrases and generates offline speech.
 - `scene.js` and `icon.svg` draw the artwork locally.
 - `course.json` holds the first eight guided worlds followed by the eight drill groups. Each language entry contains starter code, solution, original fragment and replacement fragment. Keep lesson order stable because progress uses numeric positions.
 - `install.sh` registers a per-user launcher. Remove `~/.local/share/applications/local.bytequest.Learn.desktop` to unregister it when using the default data directory.
@@ -102,5 +110,3 @@ The checker compares text after trimming outer whitespace. It tests sample cases
 /usr/bin/python3 verify.py py
 /usr/bin/python3 verify.py cpp
 ```
-
-For GitHub, extract the archive and upload the contents of the ByteQuest folder so README.md is in the repository root. Choose a license before inviting reuse.
