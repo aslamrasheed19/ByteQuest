@@ -1,6 +1,6 @@
-# ByteQuest v1.0
+# ByteQuest
 
-A small offline Ubuntu game for learning Python 3 and C++17. Start by printing a message, learn to read input and progress to coding interview problems. Byte, a pixel-art robot, helps you along the way.
+An offline Ubuntu game for learning Python 3 and C++17. Start by printing a message, learn to read input and progress to coding interview problems. Byte, a pixel-art robot, helps you along the way.
 
 **AI disclosure — This project was completely rise coded with AI (100% AI-generated, also known as vibe coding).** OpenAI Codex wrote the application code, interface, original pixel artwork, curriculum, reference solutions, tests and documentation from the creator’s instructions. AI-generated material can contain mistakes. Please review it before relying on it.
 
@@ -44,10 +44,11 @@ Search for **ByteQuest** in Applications. Keep the folder in place. Rerun the in
 
 ## Your first five minutes
 
-- Choose Python or C++ in **Learn** and press **Start** beside Hello, World!
-- Press **Run code** to see the starter print Hi. Replace just Hi inside the quotes with Hello, World! and press **Check answer**.
-- Continue to **Your first input**. Edit the Input field to try your own name. The checker provides separate inputs when grading.
-- For more repetition, open **Practice → Output lab**. Switch languages to repeat an exercise with different syntax.
+- Open **Learn**, choose C++ or Python and press **Start** on **Before Hello, World!**. Read the chapter from top to bottom or use the side menu to revisit a topic.
+- Tap the speaker on a note to hear it. In **Explore the program**, tap a symbol or word to inspect what it does. Try the hash, the header and the output operator in C++.
+- Answer the quick check at the bottom. If you miss it, Byte explains the point and you can try again.
+- Open the first coding task. Change only the text inside the quotes. Use **Run code** to see what happens, then **Check answer** to submit. The next problem asks you to write the output instruction.
+- Finish the core problems to advance. Extra practice is optional. You can preview later notes at any time. **Practice** offers separate drills without a chapter prerequisite.
 
 ## Meet the speaking Byte
 
@@ -60,37 +61,37 @@ Search for **ByteQuest** in Applications. Keep the folder in place. Rerun the in
 
 ## Features
 
-- **Two independent paths** with 40 guided steps each. Each world has four lessons and a milestone. Completing a step unlocks the next one. Inspect locked lessons, revisit completed steps, and browse all worlds.
-- **120 additional drills per language**, available immediately. Search by title or topic and see completion counts for each group. Output lab, everyday arithmetic, two inputs, branch practice, loop drills, text workshop, array drills and interview essentials cover small changes through full programs.
-- **320 coding exercises in total** across both languages. The 160 underlying problems each have Python and C++ starters, reference answers and test cases.
+- **54 chapters** with 197 short notes, 54 comprehension checks, interactive first programs, and chapter exercises in the same scrolling view. Learn at your own pace with a saved reading position.
+- **372 coding exercises** across both languages. There are 208 in C++ and 164 in Python. Each has starter code, a reference solution and expected output tests.
+- **120 practice drills per language** are also searchable in Practice. These are included in the totals above. Practice the same topic in both languages without losing your place.
 - **Interview with Byte** offers 40 multiple-choice questions per language, including 25 shared fundamentals and 15 language-specific questions each. Topics include complexity, data structures, OOP, recursion, Python collections and C++ references. Choices rotate, mistakes get an explanation and retry, and correct answers are remembered separately from coding XP.
 - **Byte the robot** suggests the next step and offers a lesson explanation, hints, worked examples, common error guidance and a reference solution. Byte uses local rules and written guidance. It does not call an AI service or support free-form chat.
 - **Real code execution** with editable starter code, custom standard input, compiler diagnostics, a reset confirmation, four-space Tab insertion and Ctrl+Enter to run. Check answer reports the first failing input with expected and actual output.
 - **XP and levels** give 10 to 55 XP for a first guided solve and 10 XP for each new extra drill. Every 100 XP advances a level. Both languages contribute to your profile.
 - **Daily quests and streaks** track 1, 3 and 5 distinct solved exercises in a local calendar day. The weekly calendar runs Monday to Sunday. Replaying a problem can maintain a streak, but each problem counts only once per day. Quizzes have their own progress.
-- **20 badges** reward your first solve, both languages, a three-day streak, 100 XP and the 16 language-specific milestones.
+- **21 badges** reward your first solve and first chapter, both languages, a three-day streak, 100 XP and 16 individual milestones.
 - **Practice and review** let you restart completed exercises from their starter without overwriting the original saved solution. Replaying gives no duplicate XP.
 - **Offline desktop interface** with Material-inspired dark surfaces, rounded controls, illustrated landscapes and an original animated robot celebration. The UI uses GTK and WebKitGTK on Ubuntu. No Android runtime, account, API key, bundled compiler, web server or external asset download is needed.
 - **Local saves** include code drafts, active language, completed steps, quiz progress and activity dates. Data lives in `~/.local/share/bytequest/progress.json` by default, or under `$XDG_DATA_HOME/bytequest`. Close the game before backing up or restoring that file. No personal progress is bundled.
 
 ## Learning path
 
-| World | What you practice |
+The C++ path uses the [LearnCpp chapter index](https://www.learncpp.com/) as a topic outline. The 38 chapters include original lessons for the numbered chapter topics 0–28, optional topics O and F, an extra introductory arithmetic chapter, and six problem-solving chapters. The notes condense these topics into short lessons. They do not reproduce the full LearnCpp textbook or its appendices.
+
+| Path | Topics in order |
 | --- | --- |
-| First Steps | Output, input, variables, strings, integers, adding values |
-| Decision Woods | Comparisons, branching, parity, ranges and signs |
-| Loop Lagoon | Repetition, countdowns, sums and factorials |
-| String Summit | Characters, indexing, functions and reversing text |
-| Array Arcade | Lists, vectors, scanning, sorting and stock profit |
-| Hash Harbor | Sets, duplicates, frequency maps and Two Sum |
-| Pointer Peaks | Palindromes, two pointers, binary search and sliding windows |
-| Challenge Castle | Stacks, brackets, climbing stairs, maximum subarray and nonadjacent sums |
+| C++ · First programs | Reading source, standard headers, input, output, arithmetic, functions, files, debugging and data types |
+| C++ · Decisions and types | Strings, operators, bits, scope, loops, validation, conversions, overloads and compile-time evaluation |
+| C++ · Objects and collections | References, pointers, structs, classes, vectors, fixed arrays, iterators, allocation and callable objects |
+| C++ · Advanced language features | Operator overloads, ownership, object relationships, inheritance, virtual calls, templates, exceptions and streams |
+| Python · 10 foundations chapters | Output, input, arithmetic, decisions, loops, text, functions, lists, error handling and classes |
+| Both · 6 challenge chapters each | Number puzzles, hash tables, two pointers, binary search, windows, stacks and dynamic programming |
 
 The interview drills add prime testing, digit puzzles, Fibonacci, GCD, LCM, recursion, FizzBuzz, anagrams, missing numbers and XOR. These are small practice problems for building toward interview platforms. They do not cover every possible interview topic.
 
 ## Execution and limitations
 
-Python runs locally in isolated interpreter mode. C++ compiles with G++ using C++17 and the GCC-specific bits/stdc++.h header. Each submission uses a temporary folder. Bubblewrap creates isolated namespaces, exposes /usr read-only and restricts writes during execution. Resource limits cover CPU time, address space, output and process counts. Compilation may take several seconds.
+Python runs locally in isolated interpreter mode. C++ compiles with G++ using C++17, standard headers and explicit std:: names. Each submission uses a temporary folder. Bubblewrap creates isolated namespaces, exposes /usr read-only and restricts writes during execution. Resource limits cover CPU time, address space, output and process counts. Compilation may take several seconds.
 
 If you see a Bubblewrap permissions error, check your Ubuntu user namespace configuration with your system administrator. The runner has no unrestricted fallback. Use your own learning code only. This desktop practice tool has not been audited for running hostile submissions or hosting public users.
 
@@ -102,7 +103,9 @@ The checker compares text after trimming outer whitespace. It tests sample cases
 - `index.html`, `material.css` and `app.js` implement the screens, quizzes, tutor, editor and rewards.
 - `play.js` handles the playground, sound effects, playback and reactions. `install_voice.py` sets up the neural model and `narration.py` prepares phrases and generates offline speech.
 - `scene.js` and `icon.svg` draw the artwork locally.
-- `course.json` holds the first eight guided worlds followed by the eight drill groups. Each language entry contains starter code, solution, original fragment and replacement fragment. Keep lesson order stable because progress uses numeric positions.
+- `study.js` and `study.css` implement the chapter map, code reader, checks, exercises and Material-inspired palette.
+- `chapters.json` contains original notes, chapter check answers, core and optional exercise sequences, and 52 language-specific problems.
+- `course.json` holds the shared bank of 160 problems in each language. Each language entry contains starter code, solution, original fragment and replacement fragment. Keep lesson order stable because progress uses numeric positions.
 - `install.sh` registers a per-user launcher. Remove `~/.local/share/applications/local.bytequest.Learn.desktop` to unregister it when using the default data directory.
 - `verify.py` runs the reference solutions against the bundled tests. C++ compilation can take several minutes.
 

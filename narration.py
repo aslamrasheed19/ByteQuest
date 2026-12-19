@@ -5,8 +5,11 @@ import sys
 
 def spoken(text):
     # Turn common beginner syntax into phrases before phonemization.
+    text = re.sub(r'\bstd\b', 'standard', text)
+    text = re.sub(r'\b(cout|cin)\b', lambda m: 'C out' if m[0] == 'cout' else 'C in', text)
     for token, phrase in [
-        ('C++', 'C plus plus'), ('cout', 'C out'), ('cin', 'C in'),
+        ('C++', 'C plus plus'), ('#', ' hash '), ('::', ' double colon '),
+        ('iostream', 'I O stream'), ('&&', ' logical and '), ('||', ' logical or '),
         ('print()', 'the print function'), ('input()', 'the input function'),
         ('>=', ' greater than or equal to '), ('<=', ' less than or equal to '),
         ('==', ' equals '), ('!=', ' does not equal '), ('<<', ' sends '),

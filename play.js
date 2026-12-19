@@ -33,6 +33,10 @@ function effect(name){
  })
 }
 function talking(on){
+ if(!on){
+  readingVoice=-1
+  for(const btn of document.querySelectorAll('.speakNote'))btn.innerHTML=icon('speaker')
+ }
  speaking=on;musicLevel()
  document.body.classList.toggle('talking',on)
  for(let b of document.querySelectorAll('.listen'))b.textContent=on?'■ Stop':'▶ Listen'
@@ -108,7 +112,7 @@ function burst(x=innerWidth/2,y=innerHeight*.42,n=35){
  for(let i=0;i<n;i++){
   const bit=document.createElement('i'),angle=Math.random()*Math.PI*2,dist=(n>16?300:85)*(.25+Math.random())
   bit.className='spark';bit.style.left=x+'px';bit.style.top=y+'px'
-  bit.style.background=['#85ffcb','#ffd76b','#ffa183','#89bbff','#c9a6ff'][i%5]
+  bit.style.background=['#9ace9e','#e4ca93','#df968f','#81a991','#ebe4cc'][i%5]
   document.body.append(bit)
   bit.animate([{transform:'translate(0,0)'},{transform:`translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist-70}px) rotate(180deg)`}, {transform:`translate(${Math.cos(angle)*dist*1.3}px,${Math.sin(angle)*dist+155}px) rotate(360deg)`,opacity:0}],{duration:700+Math.random()*500,easing:'ease-out'}).onfinish=()=>bit.remove()
  }
@@ -127,7 +131,7 @@ function meetByte(){
   else{draw(canvas,false,world);btn.disabled=false}
  }
  if(motion())requestAnimationFrame(frame);else btn.disabled=false
- let hints=['Tap Start to try a lesson.','Use Run code to experiment.','Try an interview in Practice.','Stuck? Ask me for a hint.']
+ let hints=['Tap Start to read your first notes.','Use Run code to experiment.','Try an interview in Practice.','Stuck? Ask me for a hint.']
  let msg=hints[Math.floor(Math.random()*hints.length)]
  notice(msg);say(msg)
 }

@@ -13,6 +13,7 @@ except ValueError:
 from gi.repository import Gtk, WebKit2, GLib
 ROOT=Path(__file__).resolve().parent
 DATA=Path(GLib.get_user_data_dir())/'bytequest'/'progress.json'
+book=json.loads((ROOT/'chapters.json').read_text())
 course=json.loads((ROOT/'course.json').read_text())
 
 def execute(lang,code,inputs):
@@ -113,7 +114,7 @@ def activate(app):
             except json.JSONDecodeError:
                 DATA.rename(DATA.with_suffix('.damaged-'+str(GLib.get_real_time())))
                 state={}
-            send('init',[course,state,date.today().isoformat(),neural])
+            send('init',[course,state,date.today().isoformat(),neural,book])
         elif d['op']=='save':
             DATA.parent.mkdir(parents=True,exist_ok=True)
             tmp=DATA.with_suffix('.tmp')

@@ -1,0 +1,3564 @@
+{
+  "cpp": [
+    {
+      "num": "0",
+      "title": "Before Hello, World!",
+      "sections": [
+        [
+          "What is a program?",
+          "A computer follows precise instructions. The words you type are source code. A program is a set of instructions that can run. You will start by asking the computer to show a message on the screen. That message is output."
+        ],
+        [
+          "What happens when you press Run?",
+          "The editor is where you type. ByteQuest saves your text in a file named main.cpp. A compiler checks your instructions and translates them into code for your computer. A linker joins that code with the tools it needs. If this succeeds, ByteQuest runs your program and shows what it prints.",
+          "main.cpp  →  compile  →  link  →  run  →  output"
+        ],
+        [
+          "Meet the hash sign",
+          "Read # as “hash”. At the start of a line it signals a special instruction called a directive. A tool called the preprocessor handles it before the compiler checks the program. The word include asks that tool to bring in the contents of a header. This line needs no semicolon.",
+          "#include <iostream>"
+        ],
+        [
+          "Where do input and output come from?",
+          "A header introduces tools to the compiler by giving their names and types. The angle brackets around iostream tell it to search its list of header locations. The i means input and the o means output. A stream carries information in one direction. Input flows into the program. Output flows out.",
+          "keyboard → program → screen"
+        ],
+        [
+          "Where does the program start?",
+          "A function is a named group of instructions. The starting function is called main. The pair of parentheses contains the list of inputs to this function. Empty parentheses here mean no parameters. The word int means integer, a whole number. Here it describes the number main will send back when it finishes.",
+          "int main()"
+        ],
+        [
+          "What belongs inside main?",
+          "The opening brace begins a block. The closing brace ends it. They belong together. The extra spaces at the start of an inner line are indentation. They help you see which instructions are inside the block. Two slashes begin a comment, a note the compiler ignores.",
+          "int main() {\n    // Instructions go here\n}"
+        ],
+        [
+          "Why does it say std?",
+          "The standard library is the collection of tools supplied with C++. A namespace is a named group that keeps related tools together. The library uses std, short for standard. The double colon :: means “look inside this group”. Read std::cout as “the standard output stream”. Say cout as “see out”.",
+          "std::cout"
+        ],
+        [
+          "What about using namespace std?",
+          "You may see this shortcut in tutorials. The word using tells the compiler to look inside the named group, namespace says what kind of group, and std names the standard library’s group. Now cout can work without std::. That can cause confusion when two groups have the same name for a tool. We use std::cout so you know where the tool comes from.",
+          "using namespace std;\n// Our course uses std::cout instead."
+        ],
+        [
+          "How do words reach the screen?",
+          "The two left angle marks << together are the insertion operator here. They send the value on the right into the output stream on the left. Double quotes surround a string literal, meaning text written directly in the program. The semicolon ; ends this instruction. Only Ready appears on screen.",
+          "std::cout << \"Ready\";"
+        ],
+        [
+          "Why return a number?",
+          "return ends this function. Zero tells the operating system that the program finished successfully. The number is not displayed. In main, reaching the closing brace without a return also signals success. We write the line to make this visible.",
+          "return 0;"
+        ],
+        [
+          "Read the whole program",
+          "First the header makes the output tool available. Execution begins in main. Follow the two indented instructions from top to bottom. The first displays Ready. The second reports success. Nothing needs to be typed in the input box for this program.",
+          "#include <iostream>\n\nint main() {\n    std::cout << \"Ready\";\n    return 0;\n}"
+        ],
+        [
+          "Spaces, lines and quotes",
+          "A space inside quotes is displayed. The two characters backslash and n inside text make a new line. A backslash before a double quote lets you show a quote without ending the text. These are called escape sequences.",
+          "std::cout << \"Sun\\nMoon\";"
+        ],
+        [
+          "Explore the program",
+          "Read the code in order. Tap each part to hear its meaning. When you can point to the message and to the instruction that displays it, you are ready for the quick check."
+        ],
+        [
+          "Your first edit",
+          "In the first exercise you will see Hi between quotes. Change just those two letters to the requested message. Leave the quotes and semicolon in place. Run code lets you experiment. Check answer compares the screen with the requested output. The next exercise asks you to type the whole output instruction."
+        ]
+      ],
+      "quiz": [
+        "Which part sends a message to the screen?",
+        "std::cout << \"Ready\";",
+        "#include <iostream>",
+        "return 0;",
+        "The header makes names available. The output instruction displays Ready. The return value goes to the operating system."
+      ],
+      "tasks": [
+        0,
+        40,
+        41,
+        42,
+        44,
+        43,
+        45,
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "num": "1",
+      "title": "Reading and storing input",
+      "sections": [
+        [
+          "Input is information you supply",
+          "A fixed message always looks the same. An interactive program reads something first. In ByteQuest the Input box acts like a keyboard. Try a different word there and run again. Check answer will also try other words."
+        ],
+        [
+          "Give a value a name",
+          "A variable is a named place for a value. A declaration gives its type and name. std::string holds text. It needs the string header. Here name starts as empty text. Names are case sensitive, so name and Name are different.",
+          "#include <string>\n// Inside main\nstd::string name;"
+        ],
+        [
+          "Read one word",
+          "std::cin is the standard input stream. Say cin as “see in”. The extraction operator >> takes the next word from the stream and stores it in name. Its arrows point toward the destination. If you type Mia Jones, the first read gets Mia. A second read could take Jones.",
+          "std::cin >> name;"
+        ],
+        [
+          "A name or a string?",
+          "With quotes you see the letters name. Without quotes the program looks up the stored value. If the input was Mia, the second line below displays Mia. Notice the space after Hello inside the first pair of quotes.",
+          "std::cout << \"Hello \";\nstd::cout << name;"
+        ],
+        [
+          "Combine the pieces",
+          "You can put several values into the same stream. The first insertion prints the fixed words. The next prints the stored word. The screen shows Hello Mia. No space appears unless you include one.",
+          "std::cout << \"Hello \" << name;"
+        ],
+        [
+          "Read a number",
+          "int n{} declares an integer named n and initializes it to zero. Reading 4 stores the number four. The star means multiplication. The screen shows 12. Two input operations can be chained to read two numbers separated by spaces or new lines.",
+          "int n{};\nstd::cin >> n;\nstd::cout << n * 3;"
+        ],
+        [
+          "Put the input program together",
+          "Start in main. Make an empty string named city. Read one word into it, then print that word. If the input box contains Kochi, the output is Kochi. The two header lines introduce streams and strings.",
+          "#include <iostream>\n#include <string>\n\nint main() {\n    std::string city;\n    std::cin >> city;\n    std::cout << city;\n    return 0;\n}"
+        ],
+        [
+          "What if the braces are missing?",
+          "Some starters declare int n; without an initial value. The next line must successfully read n before using it. With int n{}; the number starts at zero. Both forms can read a valid number.",
+          "int n{};\nstd::cin >> n;"
+        ]
+      ],
+      "quiz": [
+        "After reading Mia into name, what does std::cout << \"name\"; display?",
+        "name",
+        "Mia",
+        "Nothing",
+        "Quotes mean literal text. Remove both quotes to use the stored value."
+      ],
+      "tasks": [
+        1,
+        2,
+        3,
+        4,
+        50,
+        51
+      ]
+    },
+    {
+      "num": "1B",
+      "title": "Working with numbers",
+      "sections": [
+        [
+          "Build an expression",
+          "An expression produces a value. Put numbers or variables on either side of + for addition, - for subtraction and * for multiplication. An assignment uses = to store the right-hand result in the name on the left.",
+          "int price{4};\nint total{};\ntotal = price * 3;"
+        ],
+        [
+          "Divide into groups",
+          "When both sides are integers, division drops the fractional part toward zero. The percent sign gives the remainder. Eleven coins make two complete groups of four with three left. Never divide by zero.",
+          "std::cout << 11 / 4;\nstd::cout << 11 % 4;"
+        ],
+        [
+          "Choose the order",
+          "Multiplication and division happen before addition. Parentheses force the enclosed expression to run first. The first value is 14 and the second is 20.",
+          "2 + 3 * 4\n(2 + 3) * 4"
+        ],
+        [
+          "Read two values",
+          "Declare two variables together and use >> twice. The operator reads past spaces and line breaks. For input 8 3 the expression a - b evaluates to 5.",
+          "int a{}, b{};\nstd::cin >> a >> b;\nstd::cout << a - b;"
+        ],
+        [
+          "Useful comparisons",
+          "The algorithm header supplies std::min and std::max to select the smaller and larger values. The cstdlib header supplies std::abs for the distance of an integer from zero.",
+          "std::cout << std::max(3, 7);"
+        ]
+      ],
+      "quiz": [
+        "What is 13 % 5?",
+        "3",
+        "2",
+        "2.6",
+        "Two groups of five use ten. Three remain."
+      ],
+      "tasks": [
+        52,
+        54,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        53,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ]
+    },
+    {
+      "num": "2",
+      "title": "Functions and files",
+      "sections": [
+        [
+          "Name a reusable action",
+          "Define a function before calling it. The first int describes what comes back. The next name identifies the action. The int inside parentheses gives the type of the parameter x. The parameter receives a value from the caller.",
+          "int addOne(int x) {\n    return x + 1;\n}"
+        ],
+        [
+          "Follow a call",
+          "The 4 in this call is an argument. Execution moves to addOne. Its local x gets 4. The function returns 5 and execution continues with answer holding 5. Returning does not print anything.",
+          "int answer{addOne(4)};\nstd::cout << answer;"
+        ],
+        [
+          "Share code across files",
+          "A declaration tells the compiler a function’s name, inputs and result type. A definition supplies its body. In larger projects put declarations in a header and definitions in a source file. A header guard prevents repeated inclusion. The linker must find a matching definition. The exercises use one file.",
+          "// Declaration in tools.h\nint addOne(int x);\n// In a source file\n#include \"tools.h\""
+        ]
+      ],
+      "quiz": [
+        "If addOne returns x + 1, what is addOne(addOne(3))?",
+        "5",
+        "4",
+        "3",
+        "The inner call returns 4. The outer call receives 4 and returns 5."
+      ],
+      "tasks": [
+        18,
+        160,
+        161
+      ]
+    },
+    {
+      "num": "3",
+      "title": "Finding and fixing mistakes",
+      "sections": [
+        [
+          "Identify when it fails",
+          "A syntax error breaks a language rule and prevents compilation. A missing semicolon often makes the compiler point at the next line. Read the first error and inspect the line above it. Fix one issue, then run again.",
+          "std::cout << \"Ready\"\nreturn 0;"
+        ],
+        [
+          "Trace a wrong result",
+          "A logic error can run perfectly and still give the wrong number. For two tickets at 5 each, addition gives 7. Multiplication gives the desired 10. Write the expected answer before running.",
+          "int tickets{2};\nint price{5};\nstd::cout << tickets + price;"
+        ],
+        [
+          "Inspect intermediate values",
+          "A debugger can pause at a breakpoint. In this editor you can instead print a value just before a suspicious instruction. Remove extra output before checking. Try 0, 1 and a typical value. A failing input is a useful clue.",
+          "std::cout << \"price = \" << price;"
+        ]
+      ],
+      "quiz": [
+        "The program runs but prints 7 instead of 10. What should you investigate first?",
+        "The calculation",
+        "The header search path",
+        "The editor font",
+        "A successful build with the wrong answer points to a possible logic error."
+      ],
+      "tasks": [
+        162,
+        163
+      ]
+    },
+    {
+      "num": "4",
+      "title": "Numbers, letters and truth",
+      "sections": [
+        [
+          "Choose a type",
+          "An int stores whole numbers within a limited range. A double stores approximate fractional values. A char stores one character in single quotes. A bool holds true or false. Braces initialize each variable with a starting value.",
+          "int lives{3};\ndouble cost{2.5};\nchar key{'A'};\nbool open{true};"
+        ],
+        [
+          "Ask a question",
+          "Comparisons produce a bool. Use == for equality, != for difference, > for greater and >= for at least. By default std::cout prints true as 1 and false as 0. The conditional operator chooses between two values.",
+          "std::cout << (lives > 0 ? \"yes\" : \"no\");"
+        ],
+        [
+          "Know the limits",
+          "sizeof gives the size of a type or object in bytes. The number of possible values is limited. Signed integer overflow is undefined behavior. Use a suitable type before performing a large calculation. Decimal calculations can round, so avoid exact equality tests for computed fractions.",
+          "std::cout << sizeof(int);"
+        ]
+      ],
+      "quiz": [
+        "Which type would you choose for 2.75?",
+        "double",
+        "int",
+        "bool",
+        "A double can hold a fractional value. An integer cannot."
+      ],
+      "tasks": [
+        5,
+        164,
+        165
+      ]
+    },
+    {
+      "num": "5",
+      "title": "Constants and strings",
+      "sections": [
+        [
+          "Protect a fixed value",
+          "const prevents reassignment after initialization. constexpr also requires a value the compiler can evaluate during compilation. A value read from the keyboard can initialize a const variable at runtime.",
+          "constexpr int days{7};\nconst int answer{days * 2};"
+        ],
+        [
+          "Read a whole line",
+          "std::string owns a sequence of characters. std::getline reads until the next newline, including spaces. std::cin >> s stops at whitespace. A pending newline after a previous number read can cause getline to return an empty line.",
+          "std::string city;\nstd::getline(std::cin, city);"
+        ],
+        [
+          "Count from zero",
+          "For the word Sun, the indices are 0, 1 and 2. size() counts all characters. The last valid index is one less than that count. Use square brackets only for positions that exist. These exercises use simple English characters.",
+          "std::string s{\"Sun\"};\nstd::cout << s[1];\nstd::cout << s.size();"
+        ],
+        [
+          "Take a piece",
+          "substr starts at an index and optionally takes a count. Omitting the count takes everything to the end. A string_view is a non-owning view. The text it refers to must still exist when the view is used.",
+          "std::cout << s.substr(1, 2);"
+        ]
+      ],
+      "quiz": [
+        "For the word Sun, what does s[1] select?",
+        "u",
+        "S",
+        "n",
+        "Index zero is S. Index one is u."
+      ],
+      "tasks": [
+        15,
+        16,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123
+      ]
+    },
+    {
+      "num": "6",
+      "title": "Operators and decisions",
+      "sections": [
+        [
+          "Combine conditions",
+          "Both sides of && must be true. Either side of || can make the result true. A leading ! reverses a Boolean. With && a false left side skips the right side. This lets you check for zero before dividing.",
+          "bool safe{n != 0 && 12 / n > 1};"
+        ],
+        [
+          "Choose one branch",
+          "if runs the first block when its condition is true. Otherwise else runs the other block. Insert else if for another test. An else belongs to the nearest unmatched if. Braces make that association clear.",
+          "if (n > 0) {\n    std::cout << \"above\";\n} else {\n    std::cout << \"other\";\n}"
+        ],
+        [
+          "Change a value",
+          "The expression n += 2 adds two and stores the result back in n. ++n adds one. The prefix form yields the new value. The postfix form n++ yields the old value before incrementing. Keep value changes on their own lines.",
+          "int n{3};\nn += 2;\n++n;"
+        ]
+      ],
+      "quiz": [
+        "Which test means both conditions must hold?",
+        "a && b",
+        "a || b",
+        "!a",
+        "Logical AND requires both conditions."
+      ],
+      "tasks": [
+        6,
+        7,
+        8,
+        9,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97
+      ]
+    },
+    {
+      "num": "O",
+      "title": "Bits and flags",
+      "sections": [
+        [
+          "Read binary digits",
+          "Each digit in a binary number is a bit. From right to left the positions represent 1, 2, 4 and 8. A one selects that value. Binary 0101 is four plus one, so it represents five.",
+          "unsigned flags{0b0101};"
+        ],
+        [
+          "Pick out one bit",
+          "Bitwise & keeps positions set on both sides. A mask is a number that selects positions. With a mask of 1, only the rightmost bit survives. This is different from the Boolean operator &&.",
+          "std::cout << (flags & 1u);"
+        ],
+        [
+          "Change a bit",
+          "Bitwise OR sets positions that are on in either value. XOR flips the positions chosen by its mask. A left shift by one moves the bits one place left. Keep masks unsigned and shift by less than the width of the type.",
+          "flags = flags | 2u;\nflags = flags ^ 1u;"
+        ]
+      ],
+      "quiz": [
+        "What is binary 0101 in decimal?",
+        "5",
+        "4",
+        "101",
+        "The set positions contribute four and one."
+      ],
+      "tasks": [
+        166,
+        167
+      ]
+    },
+    {
+      "num": "7",
+      "title": "Where names live",
+      "sections": [
+        [
+          "Scope and lifetime",
+          "Scope controls where you can use a name. Lifetime is how long its object exists. A local variable inside braces normally disappears at the end of that block. A nested block can hide an outer name. Distinct names are easier to follow.",
+          "int n{3};\n{ int bonus{2}; }\n// bonus is out of scope here"
+        ],
+        [
+          "Keep a value between calls",
+          "A static local is initialized once and retains its value across calls. Here the first call returns 1 and the second returns 2. A regular local would start over each time.",
+          "int nextId() {\n    static int id{0};\n    return ++id;\n}"
+        ],
+        [
+          "Group names",
+          "Namespaces let you group related names. The scope operator :: selects a member. Linkage determines whether declarations in different places refer to the same entity. An unnamed namespace keeps a file’s helpers local to it.",
+          "namespace game { constexpr int bonus{2}; }\nstd::cout << game::bonus;"
+        ]
+      ],
+      "quiz": [
+        "What survives a second call to nextId?",
+        "The static counter",
+        "An ordinary local counter",
+        "The caller’s argument name",
+        "Static storage lasts across calls."
+      ],
+      "tasks": [
+        168,
+        169
+      ]
+    },
+    {
+      "num": "8",
+      "title": "Repeating work",
+      "sections": [
+        [
+          "Repeat while true",
+          "A while loop checks its condition before every turn. If it starts false, nothing happens. Here a value of 3 prints 3, 2, 1. The decrement moves toward the stopping condition. Without it the loop would keep going.",
+          "while (n > 0) {\n    std::cout << n << std::endl;\n    --n;\n}"
+        ],
+        [
+          "Count with for",
+          "The first part creates i once. The middle checks whether to continue. The final part changes i after the body. std::endl ends the output line. With n equal to 3 this prints 0, 1 and 2 on separate lines.",
+          "for (int i{0}; i < n; ++i) {\n    std::cout << i << std::endl;\n}"
+        ],
+        [
+          "Keep a running answer",
+          "Starting at zero, add each value to total. With 1, 2 and 3 the total becomes 1, then 3, then 6. Print outside the loop to see just the final value. For a product, begin at one.",
+          "int total{0};\nfor (int i{1}; i <= 3; ++i) {\n    total += i;\n}"
+        ],
+        [
+          "Stop or skip",
+          "break leaves the nearest loop. continue skips the rest of this turn. A range-based loop visits each element in order. In a string, each element is a character. Compare characters in single quotes.",
+          "for (char ch : word) {\n    if (ch == 'x') break;\n    std::cout << ch;\n}"
+        ]
+      ],
+      "quiz": [
+        "How many times does for (int i{0}; i < 3; ++i) run?",
+        "3",
+        "2",
+        "4",
+        "The loop visits zero, one and two."
+      ],
+      "tasks": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        17,
+        19,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129
+      ]
+    },
+    {
+      "num": "9",
+      "title": "Validate before calculating",
+      "sections": [
+        [
+          "Check what came in",
+          "Extraction can fail when the user types letters instead of a number. Test the stream before trusting the result. To retry, clear the failure state and discard the bad input. In these short programs we can instead return early.",
+          "int n{};\nif (!(std::cin >> n)) { return 1; }"
+        ],
+        [
+          "Guard a dangerous operation",
+          "Even valid numbers can be unsuitable. A denominator must be nonzero. Check the rule first. The conditional operator only evaluates the chosen branch. This expression avoids division when the input is zero.",
+          "int result{n == 0 ? 0 : 20 / n};"
+        ],
+        [
+          "Check assumptions",
+          "An assertion documents an internal assumption during development. It can be disabled in release builds, so keep ordinary input validation separate. Test a normal value, a boundary and an invalid value.",
+          "#include <cassert>\n// After validation\nassert(n > 0);"
+        ]
+      ],
+      "quiz": [
+        "What should happen before dividing by user input?",
+        "Check the divisor for zero",
+        "Round the answer",
+        "Print a blank line",
+        "Integer division by zero is undefined."
+      ],
+      "tasks": [
+        170,
+        171
+      ]
+    },
+    {
+      "num": "10",
+      "title": "Changing and naming types",
+      "sections": [
+        [
+          "Conversions change calculations",
+          "Integer division happens before the answer is stored. Putting 5 / 2 into a double still gives 2. Convert one operand before dividing to preserve the fraction.",
+          "double half{static_cast<double>(5) / 2};"
+        ],
+        [
+          "Make conversions visible",
+          "static_cast names the target type in angle brackets. Converting a representable fractional value to int discards its fractional part toward zero. Check range before narrowing.",
+          "int whole{static_cast<int>(3.9)};"
+        ],
+        [
+          "Aliases and deduction",
+          "using gives an existing type a readable second name. auto makes the compiler deduce a type from the starting value. A decimal literal like 2.0 has type double.",
+          "using Score = int;\nScore points{5};\nauto factor{2.0};"
+        ]
+      ],
+      "quiz": [
+        "What does double x = 5 / 2 store?",
+        "2.0",
+        "2.5",
+        "3.0",
+        "Both operands are integers. Conversion happens after the division."
+      ],
+      "tasks": [
+        172,
+        173
+      ]
+    },
+    {
+      "num": "11",
+      "title": "Overloads and templates",
+      "sections": [
+        [
+          "One name, different inputs",
+          "Two functions can share a name if their parameter lists differ. This is overloading. The compiler picks the best match for the arguments. Changing only the return type cannot distinguish two overloads.",
+          "int twice(int x);\ndouble twice(double x);"
+        ],
+        [
+          "Write one pattern",
+          "A template is a pattern the compiler can use to generate a function. T stands for a type. When calling twice(3), T becomes int. With twice(2.5), T becomes double.",
+          "template<typename T>\nT twice(T x) { return x + x; }"
+        ],
+        [
+          "Match the arguments",
+          "If two parameters share T, passing an int and a double can cause conflicting deductions. You can supply the type explicitly. The chosen type must support the operations inside the function.",
+          "twice<double>(3)"
+        ]
+      ],
+      "quiz": [
+        "What is T in twice(2.5)?",
+        "double",
+        "int",
+        "The number 2",
+        "The compiler uses the argument type to fill the pattern."
+      ],
+      "tasks": [
+        174,
+        175
+      ]
+    },
+    {
+      "num": "F",
+      "title": "Work at compile time",
+      "sections": [
+        [
+          "Two times to calculate",
+          "Runtime is when the program is running. Compile time is when the compiler builds it. A constexpr function can participate in a constant expression when given suitable inputs.",
+          "constexpr int twice(int x) { return 2*x; }"
+        ],
+        [
+          "Require a constant result",
+          "A constexpr variable requires a constant expression. A static_assert checks such a condition while building. If it fails, compilation stops and no program runs.",
+          "constexpr int size{twice(4)};\nstatic_assert(size == 8);"
+        ],
+        [
+          "Reuse the same function",
+          "A number from standard input only becomes known at runtime. You can still call a constexpr function with that value. C++17 does not require every call to run at compile time.",
+          "std::cout << twice(n);"
+        ]
+      ],
+      "quiz": [
+        "Can twice use a number read from std::cin?",
+        "Yes, at runtime",
+        "Only at compile time",
+        "No, never",
+        "constexpr allows constant evaluation where possible."
+      ],
+      "tasks": [
+        176,
+        177
+      ]
+    },
+    {
+      "num": "12",
+      "title": "References and pointers",
+      "sections": [
+        [
+          "An alias for an object",
+          "A reference is another name for an existing object. In a declaration the ampersand attaches to the type. Updating the alias updates the original. A const reference allows reading without copying or modifying the object through that name.",
+          "int score{4};\nint& alias{score};\n++alias;"
+        ],
+        [
+          "Store an address",
+          "In an expression &score gives the address of score. A pointer holds that address. In int* the star means pointer type. In *p the star follows the pointer to the value at that address.",
+          "int* p{&score};\nstd::cout << *p;"
+        ],
+        [
+          "Respect lifetime",
+          "A pointer can be empty, written nullptr. Test it before dereferencing and ensure the target still exists. Returning a pointer or reference to a normal local variable leaves no live object after the function ends.",
+          "if (p) { ++(*p); }"
+        ]
+      ],
+      "quiz": [
+        "After int& r{n}; and ++r, what changed?",
+        "n increased by one",
+        "Only a copy changed",
+        "Nothing",
+        "A reference names the same object."
+      ],
+      "tasks": [
+        178,
+        179
+      ]
+    },
+    {
+      "num": "13",
+      "title": "Named choices and records",
+      "sections": [
+        [
+          "Give choices names",
+          "A scoped enum groups a fixed set of meaningful options. Use the type name followed by :: to select a value. This avoids guessing whether a number means north or south.",
+          "enum class Direction { north, south };\nDirection d{Direction::north};"
+        ],
+        [
+          "Group related data",
+          "A struct defines a new type containing named members. A variable of that type is an object. The values in the braces initialize the members in declaration order.",
+          "struct Point { int x; int y; };\nPoint p{2, 7};"
+        ],
+        [
+          "Read a member",
+          "A dot selects a member of an object. With p above, p.x is 2 and p.y is 7. A function can take the whole record by const reference to avoid copying it.",
+          "int sum(const Point& p) { return p.x + p.y; }"
+        ]
+      ],
+      "quiz": [
+        "For Point p{2,7}, what is p.y?",
+        "7",
+        "2",
+        "9",
+        "The second initializer belongs to the second member."
+      ],
+      "tasks": [
+        180,
+        181
+      ]
+    },
+    {
+      "num": "14",
+      "title": "Your first class",
+      "sections": [
+        [
+          "Data and behavior",
+          "A class describes the data each object owns and the operations it offers. Class members start private by default. A public section makes selected operations available to callers.",
+          "class Score {\n    int points{0};\npublic:\n    void add() { ++points; }\n};"
+        ],
+        [
+          "Call an operation",
+          "A member function runs on a particular object. void means no result is returned. Calling add changes only the object to the left of the dot.",
+          "Score a;\nScore b;\na.add();"
+        ],
+        [
+          "Return information",
+          "A public getter can read private state. The const after its parentheses promises not to change ordinary members through this object. Keeping data private lets the class control which changes are allowed.",
+          "int value() const { return points; }"
+        ]
+      ],
+      "quiz": [
+        "Which member can outside code call in the Score example?",
+        "add()",
+        "points",
+        "Neither",
+        "The public operation is accessible while the stored number stays private."
+      ],
+      "tasks": [
+        182,
+        183
+      ]
+    },
+    {
+      "num": "15",
+      "title": "Building valid objects",
+      "sections": [
+        [
+          "Start with a constructor",
+          "A constructor has the class name and no return type. It runs when an object is created. The colon starts a member initializer list. Here x is the argument and amount is the field being initialized.",
+          "class Coin {\n    int amount;\npublic:\n    Coin(int x) : amount{x} {}\n};"
+        ],
+        [
+          "Control conversions",
+          "Mark a one-argument constructor explicit when callers should deliberately construct an object. Use braces to provide the argument. Each object has its own fields.",
+          "explicit Coin(int x) : amount{x} {}\n// In main\nCoin prize{3};"
+        ],
+        [
+          "Shared and individual state",
+          "Inside a member function, this points to the current object. A static member belongs to the class as a whole. A destructor runs at the end of object lifetime. Prefer members that clean up their own resources.",
+          "int read() const { return this->amount; }"
+        ]
+      ],
+      "quiz": [
+        "When does a constructor run?",
+        "During object creation",
+        "Only when printing",
+        "After destruction",
+        "A constructor establishes the starting state."
+      ],
+      "tasks": [
+        184,
+        185
+      ]
+    },
+    {
+      "num": "16",
+      "title": "Lists that grow",
+      "sections": [
+        [
+          "Create a vector",
+          "A vector stores a sequence of values together and can change size. Include the vector header. The type between angle brackets tells the vector which kind of value to hold. Braces list the initial elements.",
+          "std::vector<int> scores{4, 8, 2};"
+        ],
+        [
+          "Read and append",
+          "The first position is zero. size() gives the count, so the last valid position is size minus one. push_back adds a value to the end. Growth can move storage, invalidating old references.",
+          "scores.push_back(9);\nstd::cout << scores[1];"
+        ],
+        [
+          "Read a known count",
+          "Parentheses with a single number create that many elements. A range loop with int& visits each slot by reference, so extraction fills the vector itself. A second loop using int copies each value for reading.",
+          "std::vector<int> a(n);\nfor (int& x : a) std::cin >> x;\nfor (int x : a) std::cout << x;"
+        ],
+        [
+          "Read until the end",
+          "If no count is supplied, try reading one number at a time. The loop ends when extraction fails, including when input runs out. Keep each successful number by appending it.",
+          "std::vector<int> a;\nint x{};\nwhile (std::cin >> x) a.push_back(x);"
+        ]
+      ],
+      "quiz": [
+        "Which creates three slots initialized to zero?",
+        "std::vector<int> a(3);",
+        "std::vector<int> a{3};",
+        "std::vector<int> a;",
+        "Parentheses request a size. Braces here would create one element with value 3."
+      ],
+      "tasks": [
+        20,
+        130,
+        131,
+        132,
+        133,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144
+      ]
+    },
+    {
+      "num": "17",
+      "title": "Fixed arrays",
+      "sections": [
+        [
+          "Choose a fixed size",
+          "std::array carries both its element type and its length in the type. Its length must be known at compile time. Include the array header. Unlike a vector it cannot grow.",
+          "std::array<int, 3> a{7, 8, 9};"
+        ],
+        [
+          "Access safely",
+          "Use a[0] for the first element and a.at(2) for checked access to the third. at reports an invalid position by throwing an exception. front and back access the ends of a nonempty array.",
+          "std::cout << a.front() << a.back();"
+        ],
+        [
+          "Recognize older arrays",
+          "C-style arrays use a count in square brackets. In many expressions they convert to a pointer to the first element, losing size information. Prefer std::array when the length is fixed.",
+          "int old[3]{7, 8, 9};"
+        ]
+      ],
+      "quiz": [
+        "What is the last valid index of a three-element array?",
+        "2",
+        "3",
+        "1",
+        "Valid indexes are zero, one and two."
+      ],
+      "tasks": [
+        186,
+        187
+      ]
+    },
+    {
+      "num": "18",
+      "title": "Iterators and algorithms",
+      "sections": [
+        [
+          "Describe a range",
+          "An iterator represents a position in a collection. begin points at the first element. end means just past the last. The range includes the start and excludes the end. Never read the value at end.",
+          "auto it = a.begin();\nif (it != a.end()) std::cout << *it;"
+        ],
+        [
+          "Find and sort",
+          "The algorithm header supplies operations over ranges. find returns end if the item is absent. sort rearranges the elements into increasing order by default. min_element returns a position, so read the value with * on a nonempty range.",
+          "auto it = std::find(a.begin(), a.end(), 4);\nstd::sort(a.begin(), a.end());"
+        ],
+        [
+          "Scan just once",
+          "Initialize best with a real item so negative values work. Compare each element with best and keep the larger. A single scan takes work proportional to the input size. We call this O(n). Sorting usually costs O(n log n).",
+          "int best{a[0]};\nfor (int x : a) best = std::max(x, best);"
+        ]
+      ],
+      "quiz": [
+        "What does end() represent?",
+        "The position after the last item",
+        "The last item",
+        "The number zero",
+        "The end sentinel is excluded from the range."
+      ],
+      "tasks": [
+        21,
+        22,
+        23,
+        134,
+        135
+      ]
+    },
+    {
+      "num": "19",
+      "title": "Memory and lifetime",
+      "sections": [
+        [
+          "Local and dynamic storage",
+          "A normal local object is destroyed when it leaves scope. Dynamic allocation can give an object a different lifetime. new int{4} builds an integer and returns its address. Reading through that address yields 4.",
+          "int* p{new int{4}};\nstd::cout << *p;"
+        ],
+        [
+          "Release ownership",
+          "A matching delete releases the integer. After deletion its old address is invalid. A lost allocation leaks memory. An array created by new[] would need delete[]. This manual pattern is for recognition.",
+          "delete p;\np = nullptr;"
+        ],
+        [
+          "Prefer automatic cleanup",
+          "In everyday code use a vector or a smart pointer that releases its own resources. A vector owns its elements, even when an early return leaves the function. Specify an initial size and value with parentheses.",
+          "std::vector<int> a(3, 7);"
+        ]
+      ],
+      "quiz": [
+        "Which object manages a growable collection for you?",
+        "std::vector",
+        "A raw address",
+        "A reference to an int",
+        "The vector owns its storage and releases it automatically."
+      ],
+      "tasks": [
+        188,
+        189
+      ]
+    },
+    {
+      "num": "20",
+      "title": "Functions as values",
+      "sections": [
+        [
+          "Call a function recursively",
+          "A function may call itself on a smaller input. First give it a stopping case. Each call waits for a smaller call to return. Too many unfinished calls can exhaust stack space.",
+          "int sum(int n) {\n    if (n <= 0) return 0;\n    return n + sum(n-1);\n}"
+        ],
+        [
+          "Name a short operation",
+          "A lambda is a function expression. Empty square brackets capture nothing from its surroundings. The parameter list and body work like those of an ordinary function. Store it in an auto variable and call by name.",
+          "auto inc = [](int x) { return x + 1; };\nstd::cout << inc(3);"
+        ],
+        [
+          "Capture a nearby value",
+          "Write a variable inside the brackets to copy it into the lambda. A leading ampersand captures by reference. A captured reference must never outlive the original object.",
+          "int bonus{2};\nauto add = [bonus](int x) { return x + bonus; };"
+        ],
+        [
+          "Recursive lambdas",
+          "std::function<int(int)> from the functional header can hold a callable that takes an integer and returns one. A lambda with [&] can refer to the surrounding name and call itself.",
+          "std::function<int(int)> f = [&](int n) {\n    if (n <= 0) return 0;\n    return 1 + f(n-1);\n};"
+        ]
+      ],
+      "quiz": [
+        "Why does sum stop for n equal to zero?",
+        "The base case returns immediately",
+        "A loop breaks",
+        "It always calls itself again",
+        "Every recursion needs a reachable stopping condition."
+      ],
+      "tasks": [
+        190,
+        191,
+        151,
+        154
+      ]
+    },
+    {
+      "num": "21",
+      "title": "Operators on your own types",
+      "sections": [
+        [
+          "Give an operator meaning",
+          "For a user-defined type, an operator can call a function. The name operator+ defines addition. Its two parameters describe the left and right operands of a nonmember overload.",
+          "struct Coins { int count; };"
+        ],
+        [
+          "Return a new object",
+          "Read both operands, combine their fields and return a new object. The result of a + b is another Coins value. Neither operand needs to change.",
+          "Coins operator+(Coins a, Coins b) {\n    return Coins{a.count + b.count};\n}"
+        ],
+        [
+          "Keep familiar behavior",
+          "An overloaded operator keeps the language’s precedence and number of operands. Use a named function if the action would surprise someone reading the expression. Parentheses can select a field from the result.",
+          "std::cout << (Coins{1} + Coins{2}).count;"
+        ]
+      ],
+      "quiz": [
+        "What function does a + b call here?",
+        "operator+",
+        "operator=",
+        "main",
+        "The plus symbol selects the overload for the two operand types."
+      ],
+      "tasks": [
+        192,
+        193
+      ]
+    },
+    {
+      "num": "22",
+      "title": "Move ownership safely",
+      "sections": [
+        [
+          "One owner",
+          "A unique_ptr owns an allocated object. Include memory. make_unique creates the object and its owner together. Use the star to access the value. When the owner finishes, it releases its resource.",
+          "auto first = std::make_unique<int>(7);"
+        ],
+        [
+          "Transfer rather than copy",
+          "A unique_ptr cannot be copied. std::move from the utility header makes a move possible. Constructing second this way transfers ownership and leaves first empty. Never dereference that empty owner.",
+          "auto second = std::move(first);"
+        ],
+        [
+          "Share only when needed",
+          "A shared_ptr keeps a shared object alive until the last owner lets go. A weak_ptr observes it without extending the lifetime. For a single responsible owner, prefer unique_ptr.",
+          "std::cout << *second;"
+        ]
+      ],
+      "quiz": [
+        "After moving first into second, which pointer owns the integer?",
+        "second",
+        "first",
+        "Both",
+        "Moving a unique pointer transfers sole ownership."
+      ],
+      "tasks": [
+        194,
+        195
+      ]
+    },
+    {
+      "num": "23",
+      "title": "How objects fit together",
+      "sections": [
+        [
+          "Composition means ownership",
+          "A class or struct can hold another object directly. The field’s lifetime is tied to its containing object. Here a car contains its own engine. The outer braces build the car and the inner braces build its engine.",
+          "struct Engine { int power; };\nstruct Car { Engine motor; };\nCar c{{80}};"
+        ],
+        [
+          "Navigate nested fields",
+          "Each dot moves from an object to one of its members. First find motor inside c. Then find power inside motor. You can assign through the same chain.",
+          "std::cout << c.motor.power;"
+        ],
+        [
+          "Observe without owning",
+          "A reference member can point to an independently owned object. That object must live longer than the observer. This can represent a shared association such as two drivers using the same car.",
+          "struct Driver { Car& car; };\nDriver d{c};"
+        ]
+      ],
+      "quiz": [
+        "What does c.motor.power select?",
+        "The power stored in the engine",
+        "An entire car",
+        "The address of c",
+        "Each dot selects one member."
+      ],
+      "tasks": [
+        196,
+        197
+      ]
+    },
+    {
+      "num": "24",
+      "title": "Inheritance",
+      "sections": [
+        [
+          "Start with a base",
+          "A base class defines common behavior and data. A derived class can extend it. Public inheritance expresses an “is a” relationship. A runner can be used where a person is expected.",
+          "struct Person { int age{0}; };\nstruct Runner : public Person { int speed{0}; };"
+        ],
+        [
+          "Use the inherited part",
+          "The derived object contains a base subobject. Public members are accessible through the derived object. Private members must be accessed through the base class interface.",
+          "Runner r;\nr.age = 20;\nr.speed = 8;"
+        ],
+        [
+          "Pass by reference",
+          "A base reference can refer to the base part of a derived object without copying. Passing by value can slice away the extra derived data. Base construction happens before the derived portion.",
+          "const Person& person{r};\nstd::cout << person.age;"
+        ]
+      ],
+      "quiz": [
+        "Which field did Runner inherit from Person?",
+        "age",
+        "speed",
+        "Both",
+        "The age field was declared in the base."
+      ],
+      "tasks": [
+        198,
+        199
+      ]
+    },
+    {
+      "num": "25",
+      "title": "Choose behavior at runtime",
+      "sections": [
+        [
+          "Mark a function virtual",
+          "A virtual member can be replaced in a derived class. Calling it through a base reference can select the implementation belonging to the actual object.",
+          "struct Pet {\n    virtual int legs() const { return 4; }\n    virtual ~Pet() = default;\n};"
+        ],
+        [
+          "Verify the replacement",
+          "override asks the compiler to check that the signature matches a virtual base function. A virtual destructor supports correct cleanup through a base pointer. A pure virtual function ends in = 0 and makes its class abstract.",
+          "struct Bird : Pet {\n    int legs() const override { return 2; }\n};"
+        ],
+        [
+          "Follow the actual object",
+          "The reference type here is Pet, but the object is a Bird. pet.legs() therefore returns 2. This runtime selection is called dynamic dispatch.",
+          "Bird b;\nconst Pet& pet{b};\nstd::cout << pet.legs();"
+        ]
+      ],
+      "quiz": [
+        "Which implementation runs for a Bird through a Pet reference?",
+        "Bird::legs",
+        "Pet::legs",
+        "Both",
+        "The base method is virtual and Bird overrides it."
+      ],
+      "tasks": [
+        200,
+        201
+      ]
+    },
+    {
+      "num": "26",
+      "title": "Class templates",
+      "sections": [
+        [
+          "Parameterize a type",
+          "A class template describes a family of types. T represents a type to be provided later. The same declaration can then describe storage for integers or fractional values.",
+          "template<typename T>\nstruct Box { T value; };"
+        ],
+        [
+          "Choose an instantiation",
+          "Supply the actual type in angle brackets. Box<int> and Box<double> are distinct types. Each object still has its own member value. Templates generally need their definitions available at the place they are instantiated.",
+          "Box<int> a{5};\nBox<double> b{2.5};"
+        ],
+        [
+          "Parameterize a size",
+          "A template parameter can also be a compile-time value. The second argument of std::array is a size. A specialization supplies a different implementation for a particular template argument.",
+          "std::array<int, 3> scores{};"
+        ]
+      ],
+      "quiz": [
+        "What is the type of a.value for Box<int> a?",
+        "int",
+        "Box",
+        "double",
+        "The int argument replaces T in the member declaration."
+      ],
+      "tasks": [
+        202,
+        203
+      ]
+    },
+    {
+      "num": "27",
+      "title": "Exceptions and recovery",
+      "sections": [
+        [
+          "Signal failure",
+          "throw passes an error object to a matching handler. Include stdexcept for standard exception types. A function that throws does not continue with the next normal instruction.",
+          "if (n < 0) throw std::invalid_argument(\"negative\");"
+        ],
+        [
+          "Catch an error",
+          "Put the operation that might fail inside try. A matching catch handles the exception. Catch standard exceptions by const reference to avoid copying. what() reports the message.",
+          "try { check(n); }\ncatch (const std::exception& e) {\n    std::cout << e.what();\n}"
+        ],
+        [
+          "Clean up on the way out",
+          "As an exception travels toward its handler, local objects in abandoned scopes are destroyed. This is stack unwinding. Resource-owning objects keep cleanup reliable. For ordinary expected input errors a direct condition may be simpler."
+        ]
+      ],
+      "quiz": [
+        "Does the line after throw run normally in that block?",
+        "No",
+        "Yes",
+        "Only for integers",
+        "Control transfers toward a matching handler."
+      ],
+      "tasks": [
+        204,
+        205
+      ]
+    },
+    {
+      "num": "28",
+      "title": "Formatting and streams",
+      "sections": [
+        [
+          "Think in streams",
+          "The same extraction and insertion ideas work with a terminal, a string or a file. A string stream lets you practice parsing in memory. Input streams read values. Output streams collect formatted text.",
+          "std::istringstream in{\"12 5\"};\nint a{}, b{};\nin >> a >> b;"
+        ],
+        [
+          "Format a result",
+          "Include iomanip. fixed displays decimal notation and setprecision controls the number of digits after the decimal in fixed mode. Formatting changes the presentation, leaving the underlying value unchanged.",
+          "std::cout << std::fixed << std::setprecision(2) << 2.5;"
+        ],
+        [
+          "Know when to stop",
+          "Read with while (in >> value) to process successful extractions only. In an ordinary project ifstream and ofstream connect streams to files. The practice sandbox uses in-memory streams instead of personal files.",
+          "std::ostringstream out;\nout << \"score \" << 8;\nstd::cout << out.str();"
+        ]
+      ],
+      "quiz": [
+        "What does fixed with setprecision(2) show for 2.5?",
+        "2.50",
+        "2",
+        "2.500",
+        "Fixed notation with precision two shows two fractional digits."
+      ],
+      "tasks": [
+        206,
+        207
+      ]
+    },
+    {
+      "num": "P1",
+      "title": "Number puzzles",
+      "sections": [
+        [
+          "Extract one digit",
+          "The remainder after division by ten is the final digit of a nonnegative integer. Whole-number division by ten removes it. Repeat until you reach zero. For 307 the extracted digits are 7, 0 and 3.",
+          "307 → 30 → 3 → 0"
+        ],
+        [
+          "Build a new result",
+          "For a digit sum add each extracted digit to a running total. For a reversed number multiply the running answer by ten before adding the next digit. Save the original number if you want to compare later.",
+          "0 → 7 → 70 → 703"
+        ],
+        [
+          "Find factors",
+          "A divisor divides a number with zero remainder. To test primality, handle numbers below two and try possible divisors through the square root. Euclid’s algorithm replaces two numbers with the second and the remainder until the second becomes zero.",
+          "(18, 12) → (12, 6) → (6, 0)"
+        ]
+      ],
+      "quiz": [
+        "Which digit comes out first when repeatedly taking 307 modulo 10?",
+        "7",
+        "3",
+        "0",
+        "The remainder gives the rightmost digit."
+      ],
+      "tasks": [
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        152,
+        153,
+        155
+      ]
+    },
+    {
+      "num": "P2",
+      "title": "Sets, maps and pairs",
+      "sections": [
+        [
+          "Remember distinct items",
+          "A set keeps one copy of each value. A hash set usually makes membership tests fast. Compare the number of distinct items with the total count to detect repeats.",
+          "4, 2, 4, 9 → {2, 4, 9}"
+        ],
+        [
+          "Count by key",
+          "A map stores an association between a key and its value. For the letters of moon, store the number of times each letter occurs. Scan again in original order to find the first count of one.",
+          "m → 1     o → 2     n → 1"
+        ],
+        [
+          "Look for a partner",
+          "For a target of 10, a current value of 7 needs an earlier 3. Store each value and its index after checking. Checking first avoids using one index twice. A hash map typically trades O(n) storage for a single O(n) pass."
+        ],
+        [
+          "Use library containers",
+          "Include unordered_set or unordered_map. insert adds a set item. count tests if a key exists. A missing integer accessed with brackets starts at zero. Use the dot to call a container operation.",
+          "std::unordered_map<char,int> counts;\nfor (char c : word) ++counts[c];"
+        ],
+        [
+          "Cancel equal pairs",
+          "The bitwise XOR operation compares binary digits. Equal digits cancel to zero. An integer XOR itself is zero and XOR with zero keeps the integer. This lets you find an unpaired number in a list of pairs.",
+          "4 ^ 9 ^ 4 → 9"
+        ]
+      ],
+      "quiz": [
+        "When checking pairs, why look up a partner before inserting the current index?",
+        "To avoid pairing an item with itself",
+        "To sort the array",
+        "To count letters",
+        "Each partner must come from a different index."
+      ],
+      "tasks": [
+        25,
+        26,
+        27,
+        29,
+        28,
+        156,
+        157,
+        158,
+        159
+      ]
+    },
+    {
+      "num": "P3",
+      "title": "Two pointers and binary search",
+      "sections": [
+        [
+          "Move in from the edges",
+          "Put one index at zero and one at the last position. For a palindrome compare the letters at those positions. A mismatch ends the search. Otherwise advance the left index and decrease the right one.",
+          "level → eve → v"
+        ],
+        [
+          "Use sorted order",
+          "When a sorted pair has too small a sum, increasing the left index is the only useful move for that left value. If the sum is too large, decrease the right index. Stop when the two meet.",
+          "1  3  6  8    target 11\n1 + 8 is too small → try 3 + 8"
+        ],
+        [
+          "Halve a search",
+          "In an increasing array compare the middle value with the target. Remove the middle and all values on the impossible side. With inclusive bounds, continue while left is at most right. Repeated halving takes O(log n) comparisons.",
+          "left = 0     right = 6     mid = 3\nTarget is larger → left = 4"
+        ]
+      ],
+      "quiz": [
+        "After a middle value is too small, where does the new left boundary go?",
+        "mid + 1",
+        "mid - 1",
+        "Always zero",
+        "The middle itself cannot be the answer."
+      ],
+      "tasks": [
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "num": "P4",
+      "title": "Sliding windows",
+      "sections": [
+        [
+          "Identify a window",
+          "A window is a consecutive section. For length three start with the first three values. Keep their sum instead of recomputing it for every position.",
+          "[2  4  1]  8  →  2  [4  1  8]"
+        ],
+        [
+          "Slide by one",
+          "Add the incoming 8 and remove the outgoing 2. The sum changes from 7 to 13. Save the largest sum so far, starting with the first real window even when numbers are negative."
+        ],
+        [
+          "Adjust the length",
+          "When a letter repeats inside a window that must stay unique, move the left edge beyond its earlier occurrence. Never move the left edge backwards. For inclusive bounds, length is right minus left plus one.",
+          "abba → a → ab → b → ba"
+        ]
+      ],
+      "quiz": [
+        "A window sums to 7. Remove 2 and add 8. What is the next sum?",
+        "13",
+        "17",
+        "7",
+        "Subtract the old contribution before adding the new one."
+      ],
+      "tasks": [
+        33,
+        34
+      ]
+    },
+    {
+      "num": "P5",
+      "title": "Stacks and matching symbols",
+      "sections": [
+        [
+          "Last in, first out",
+          "Imagine stacking plates. A new item goes on top. Removing an item takes the most recent addition. For each opening bracket push the expected closer. A closing bracket must match the top.",
+          "( [ → stack holds ) then ]"
+        ],
+        [
+          "Guard the empty case",
+          "A closer with an empty stack fails immediately. A mismatched top fails too. At the end there must be no expected closers remaining. For adjacent duplicates, a match removes the previous character and can expose another pair."
+        ],
+        [
+          "Use a string as a stack",
+          "push_back adds a character. back reads the top. pop_back removes it. Check empty before reading or removing.",
+          "std::string st;\nst.push_back('x');\nif (!st.empty()) st.pop_back();"
+        ]
+      ],
+      "quiz": [
+        "After pushing A then B, which comes off first?",
+        "B",
+        "A",
+        "Both",
+        "The most recent item is on top."
+      ],
+      "tasks": [
+        35,
+        36
+      ]
+    },
+    {
+      "num": "P6",
+      "title": "Dynamic programming",
+      "sections": [
+        [
+          "Reuse smaller answers",
+          "If the last stair move is either one or two steps, the total ways to reach a stair are the sum of the previous two counts. Start with one way to reach zero and one way to reach one.",
+          "stairs   0  1  2  3  4\nways     1  1  2  3  5"
+        ],
+        [
+          "Name what you remember",
+          "For a stock trade, remember the lowest price so far and the best profit. For a maximum consecutive sum, decide whether to extend the previous section or begin again. Keep a separate overall best.",
+          "current = larger of x and current + x"
+        ],
+        [
+          "Compare taking and skipping",
+          "For nonadjacent rewards, skipping a chest keeps the previous best. Taking it adds its value to the best from two places back. Save both previous values before updating. This uses constant extra space and a single scan.",
+          "rewards   2  5  4\nbest      2  5  6"
+        ]
+      ],
+      "quiz": [
+        "For rewards 2, 5, 4 with no adjacent choices, what is the maximum?",
+        "6",
+        "9",
+        "5",
+        "Take the first and the last for a total of six."
+      ],
+      "tasks": [
+        24,
+        37,
+        38,
+        39
+      ]
+    }
+  ],
+  "py": [
+    {
+      "num": "0",
+      "title": "Before Hello, World!",
+      "sections": [
+        [
+          "Give the computer an instruction",
+          "A computer needs precise instructions. A program is a collection of them. The words you write are called source code. Python is the language you use to write those instructions."
+        ],
+        [
+          "Follow a line of code",
+          "The large writing area in ByteQuest is the editor. When you press Run, the app saves your code as main.py and starts the Python interpreter. The interpreter reads your code and carries out the instructions. You will see the result in Output.",
+          "main.py  →  Python  →  output"
+        ],
+        [
+          "Meet print",
+          "A function is a named action. Python already knows a function called print. Its job is to display values. Use lowercase letters because Python distinguishes print from Print.",
+          "print"
+        ],
+        [
+          "Why the round brackets?",
+          "Parentheses after a function name ask Python to perform the action. The values you put inside are its arguments. With no arguments, print displays an empty line. Every opening parenthesis needs a closing one.",
+          "print()"
+        ],
+        [
+          "Give it some words",
+          "Put text between matching quotes. Programmers call this a string. The quotes mark where the text starts and ends. They do not appear in the output. The spaces inside the quotes are part of the text.",
+          "print(\"Ready to play\")"
+        ],
+        [
+          "Follow the order",
+          "Python runs these two instructions from top to bottom. Each print normally finishes with a new line. A hash starts a comment, a note Python skips. It is not an instruction to display text.",
+          "# A note for me\nprint(\"Ready\")\nprint(\"Go\")"
+        ],
+        [
+          "Spaces, lines and quotes",
+          "A space inside quotes is displayed. The two characters backslash and n inside text make a new line. A backslash before a double quote lets you show a quote without ending the text. These are called escape sequences.",
+          "print(\"Sun\\nMoon\")"
+        ],
+        [
+          "Explore the program",
+          "Read the code in order. Tap each part to hear its meaning. When you can point to the message and to the instruction that displays it, you are ready for the quick check."
+        ],
+        [
+          "Make your first change",
+          "When you see the exercise, change just the text between the quotes. Keep the parentheses. Run code tries your program. Check answer compares its output with the requested text. You do not need to type anything into Input yet."
+        ]
+      ],
+      "quiz": [
+        "What appears when Python runs print(\"Sky\")?",
+        "Sky",
+        "\"Sky\"",
+        "print",
+        "The quotes mark text in your program. Only the letters inside are displayed."
+      ],
+      "tasks": [
+        0,
+        40,
+        41,
+        42,
+        44,
+        45,
+        49
+      ]
+    },
+    {
+      "num": "1",
+      "title": "Input and variables",
+      "sections": [
+        [
+          "Ask for text",
+          "Input is information your program receives. In ByteQuest type it in the Input box before pressing Run. The function input reads the next line of text. It stops at the line break.",
+          "input()"
+        ],
+        [
+          "Remember a value",
+          "A variable is a name for a value. Python evaluates the right side first. The equals sign assigns that result to the name on the left. This line stores a word you type under the name pet.",
+          "pet = input()"
+        ],
+        [
+          "Read the value back",
+          "An unquoted name retrieves a value. A quoted word is literal text. With input Coco the first instruction shows Coco. The second shows pet.",
+          "print(pet)\nprint(\"pet\")"
+        ],
+        [
+          "Join strings",
+          "The plus sign joins two strings. A space inside the first string separates the words. A comma in print is another option. It prints separate values with a space between them.",
+          "pet = input()\nprint(\"Meet \" + pet)"
+        ],
+        [
+          "Put the input program together",
+          "First read one line and store it in city. Next print that stored text. If the box contains New Delhi, both words appear because input reads the whole line.",
+          "city = input()\nprint(city)"
+        ]
+      ],
+      "quiz": [
+        "With input Blue, what does print(color) show after color = input()?",
+        "Blue",
+        "color",
+        "Nothing",
+        "Python looks up the stored value because color has no quotes."
+      ],
+      "tasks": [
+        1,
+        2,
+        122,
+        43
+      ]
+    },
+    {
+      "num": "2",
+      "title": "Whole numbers and arithmetic",
+      "sections": [
+        [
+          "Text and numbers differ",
+          "The text \"3\" is a string. The number 3 is an integer. Adding two strings joins them. Adding numbers performs arithmetic. int converts valid integer text into a number. In nested calls, the inner call runs first.",
+          "n = int(input())\nprint(n + 1)"
+        ],
+        [
+          "Use the right operator",
+          "Addition uses +, subtraction uses -, multiplication uses * and powers use **. Multiplication runs before addition. Parentheses let you choose a different order.",
+          "print(2 + 3 * 4)\nprint((2 + 3) * 4)"
+        ],
+        [
+          "Divide into groups",
+          "A slash gives ordinary division. Two slashes round the quotient down. Percent gives the remainder. Eleven items make two full groups of four with three left over. The divisor must not be zero.",
+          "print(11 / 4)\nprint(11 // 4)\nprint(11 % 4)"
+        ],
+        [
+          "Read several values",
+          "Call input twice to read two lines. For two numbers on one line, split breaks text into words. map applies int to each word. Assignment to a and b unpacks exactly two numbers. Use min and max to select values and abs for distance from zero.",
+          "a, b = map(int, input().split())\nprint(a + b)"
+        ]
+      ],
+      "quiz": [
+        "What is \"2\" + \"3\"?",
+        "23",
+        "5",
+        "6",
+        "Both operands are strings. Convert them to numbers to add numerically."
+      ],
+      "tasks": [
+        3,
+        4,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ]
+    },
+    {
+      "num": "3",
+      "title": "Decisions and indentation",
+      "sections": [
+        [
+          "Ask a yes or no question",
+          "A comparison produces True or False. Use == for equality, != for difference and >= for at least. A single equals sign assigns. Notice which side of a boundary includes equality.",
+          "print(4 >= 4)\nprint(4 > 4)"
+        ],
+        [
+          "Choose a block",
+          "The colon introduces a block. Indent the lines in that block by four spaces. Python uses this indentation to decide what belongs together. else handles a false condition. Use elif to test a second condition before else.",
+          "if n > 0:\n    print(\"above\")\nelse:\n    print(\"other\")"
+        ],
+        [
+          "Combine tests",
+          "and requires both conditions. or accepts either one. not reverses a truth value. Python can also chain comparisons. Use n % 2 == 0 to detect an even number.",
+          "if 1 <= n <= 5:\n    print(\"inside\")"
+        ]
+      ],
+      "quiz": [
+        "Which test checks equality?",
+        "n == 8",
+        "n = 8",
+        "n != 8",
+        "Two equals signs compare. One assigns."
+      ],
+      "tasks": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97
+      ]
+    },
+    {
+      "num": "4",
+      "title": "Loops and running totals",
+      "sections": [
+        [
+          "Count repetitions",
+          "A for loop takes one value at a time from a sequence. range(3) supplies 0, 1 and 2. range(1, 4) starts at 1 and stops before 4. Indent the instructions to repeat. pass is a placeholder that does nothing.",
+          "for i in range(1, 4):\n    print(i)"
+        ],
+        [
+          "Change a running value",
+          "Start a sum at zero. The shorthand += adds and stores the result. With inputs 1, 2 and 3 the total changes to 1, 3 and 6. The final print is outside the loop. For multiplication start with 1.",
+          "total = 0\nfor i in range(1, 4):\n    total += i\nprint(total)"
+        ],
+        [
+          "Repeat while a test holds",
+          "while checks before each repetition. Decreasing n moves toward the stopping condition. break leaves a loop early. continue skips to the next turn. If the test never becomes false, the runner stops your program.",
+          "while n > 0:\n    print(n)\n    n -= 1"
+        ]
+      ],
+      "quiz": [
+        "How many values are in range(1, 5)?",
+        "4",
+        "5",
+        "6",
+        "The values are 1, 2, 3 and 4. The stop is excluded."
+      ],
+      "tasks": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113
+      ]
+    },
+    {
+      "num": "5",
+      "title": "Strings and positions",
+      "sections": [
+        [
+          "Count from zero",
+          "A string is a sequence of characters. len returns the number of characters. Index zero is the first position. Negative one selects the last. Accessing a position that does not exist raises IndexError.",
+          "s = \"Blue\"\nprint(len(s))\nprint(s[0], s[-1])"
+        ],
+        [
+          "Take a slice",
+          "A slice takes characters from its starting index up to but excluding its stop. An omitted start means the beginning. An omitted stop means the end. With Blue, the slice below gives lu.",
+          "print(s[1:3])"
+        ],
+        [
+          "Visit each character",
+          "Strings cannot be changed in place. You can build a fresh one as you go. The in operator can also test membership. A backslash followed by n inside a string inserts a line break.",
+          "result = \"\"\nfor ch in s:\n    if ch in \"aeiou\":\n        result += ch\nprint(result)"
+        ]
+      ],
+      "quiz": [
+        "What does \"Blue\"[1:3] give?",
+        "lu",
+        "Blu",
+        "lue",
+        "Start at index one and stop before index three."
+      ],
+      "tasks": [
+        15,
+        16,
+        17,
+        19,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "num": "6",
+      "title": "Functions and recursion",
+      "sections": [
+        [
+          "Define an action",
+          "def introduces a function. Its parameter x gets a value when you call it. Indented lines form its body. return sends a value back to the caller. A function without an explicit return value produces None.",
+          "def add_one(x):\n    return x + 1"
+        ],
+        [
+          "Trace the caller",
+          "The call below creates a local x with value 4. Its result is 5. The variable answer belongs to the calling code. print displays the returned number. A return alone does not print.",
+          "answer = add_one(4)\nprint(answer)"
+        ],
+        [
+          "Call a smaller version",
+          "A recursive function calls itself. Give it a base case that stops. For n equal to 2 the following function returns 2 + 1 + 0. Every call must move closer to the base case.",
+          "def total(n):\n    if n <= 0:\n        return 0\n    return n + total(n-1)"
+        ]
+      ],
+      "quiz": [
+        "What does return do?",
+        "Sends a result to the caller",
+        "Always prints",
+        "Starts the function again",
+        "The caller decides whether to display a returned value."
+      ],
+      "tasks": [
+        18,
+        154,
+        151
+      ]
+    },
+    {
+      "num": "7",
+      "title": "Lists and sorting",
+      "sections": [
+        [
+          "Store several values",
+          "A list holds an ordered sequence. Indexes begin at zero. append adds an item at the end. Unlike a string, a list can change. Assigning b = a gives two names for the same list. Use a.copy() for a shallow copy.",
+          "a = [4, 7, 1]\na.append(3)\na[0] = 8"
+        ],
+        [
+          "Read a line of numbers",
+          "Split the input into words, turn each word into an integer and collect them into a list. Some exercises give a separate count before this line. A range over len(a) visits all valid indexes.",
+          "a = list(map(int, input().split()))\nfor i in range(len(a)):\n    print(i, a[i])"
+        ],
+        [
+          "Find and order values",
+          "A scan looks at each value once. min, max and sum operate on a list of numbers. a.sort() changes the original list. sorted(a) returns a new sorted list. Do not assign the result of a.sort() to a.",
+          "b = sorted(a)\nprint(b[0])"
+        ]
+      ],
+      "quiz": [
+        "If a = [4, 7, 1], which expression reads 7?",
+        "a[1]",
+        "a[2]",
+        "a[0]",
+        "The second element has index one."
+      ],
+      "tasks": [
+        20,
+        21,
+        22,
+        23,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144
+      ]
+    },
+    {
+      "num": "8",
+      "title": "Errors and recovery",
+      "sections": [
+        [
+          "Read the last line",
+          "SyntaxError indicates code Python could not parse. NameError usually indicates a missing definition or a spelling mistake. ValueError can occur when integer conversion receives invalid text. Read the last line of a traceback first.",
+          "int(\"blue\")"
+        ],
+        [
+          "Handle a specific failure",
+          "Put a risky instruction under try. If division by zero occurs, Python jumps to the matching except block. Other exceptions can still surface. Indent both bodies.",
+          "try:\n    answer = 8 // n\nexcept ZeroDivisionError:\n    answer = -1"
+        ],
+        [
+          "Test the boundary",
+          "Try a normal number and zero separately. If the input is 2, the result is 4. If the input is 0, the fallback gives -1. Catch only the exception you know how to handle."
+        ]
+      ],
+      "quiz": [
+        "Which error does 8 // 0 raise?",
+        "ZeroDivisionError",
+        "SyntaxError",
+        "NameError",
+        "The instruction is valid, but division by zero is undefined."
+      ],
+      "tasks": [
+        208,
+        209
+      ]
+    },
+    {
+      "num": "9",
+      "title": "Objects and methods",
+      "sections": [
+        [
+          "Define a class",
+          "A class describes objects that group data with actions. The special method __init__ runs when initializing an object. Its self parameter refers to that individual object. A dot selects its stored attribute.",
+          "class Pet:\n    def __init__(self, name):\n        self.name = name"
+        ],
+        [
+          "Use an object",
+          "Calling the class makes an instance. The argument Coco becomes name in the initializer. Each instance can keep different data. An attribute is reached through the object with a dot.",
+          "p = Pet(\"Coco\")\nprint(p.name)"
+        ],
+        [
+          "Define a method",
+          "A method is a function belonging to a class. Python supplies the instance as self automatically when you call through the dot. This method would be indented inside Pet.",
+          "def greet(self):\n    return \"Hi \" + self.name"
+        ]
+      ],
+      "quiz": [
+        "What is self inside a normal instance method?",
+        "The current object",
+        "A module",
+        "The class name as text",
+        "Python passes the object into the method."
+      ],
+      "tasks": [
+        210,
+        211
+      ]
+    },
+    {
+      "num": "P1",
+      "title": "Number puzzles",
+      "sections": [
+        [
+          "Extract one digit",
+          "The remainder after division by ten is the final digit of a nonnegative integer. Whole-number division by ten removes it. Repeat until you reach zero. For 307 the extracted digits are 7, 0 and 3.",
+          "307 → 30 → 3 → 0"
+        ],
+        [
+          "Build a new result",
+          "For a digit sum add each extracted digit to a running total. For a reversed number multiply the running answer by ten before adding the next digit. Save the original number if you want to compare later.",
+          "0 → 7 → 70 → 703"
+        ],
+        [
+          "Find factors",
+          "A divisor divides a number with zero remainder. To test primality, handle numbers below two and try possible divisors through the square root. Euclid’s algorithm replaces two numbers with the second and the remainder until the second becomes zero.",
+          "(18, 12) → (12, 6) → (6, 0)"
+        ]
+      ],
+      "quiz": [
+        "Which digit comes out first when repeatedly taking 307 modulo 10?",
+        "7",
+        "3",
+        "0",
+        "The remainder gives the rightmost digit."
+      ],
+      "tasks": [
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        152,
+        153,
+        155
+      ]
+    },
+    {
+      "num": "P2",
+      "title": "Sets, maps and pairs",
+      "sections": [
+        [
+          "Remember distinct items",
+          "A set keeps one copy of each value. A hash set usually makes membership tests fast. Compare the number of distinct items with the total count to detect repeats.",
+          "4, 2, 4, 9 → {2, 4, 9}"
+        ],
+        [
+          "Count by key",
+          "A map stores an association between a key and its value. For the letters of moon, store the number of times each letter occurs. Scan again in original order to find the first count of one.",
+          "m → 1     o → 2     n → 1"
+        ],
+        [
+          "Look for a partner",
+          "For a target of 10, a current value of 7 needs an earlier 3. Store each value and its index after checking. Checking first avoids using one index twice. A hash map typically trades O(n) storage for a single O(n) pass."
+        ],
+        [
+          "Use a dictionary",
+          "set(a) collects distinct items. A dictionary starts as {}. get returns a fallback for an absent key. Use in to check membership before reading by key.",
+          "counts = {}\nfor c in word:\n    counts[c] = counts.get(c, 0) + 1"
+        ],
+        [
+          "Cancel equal pairs",
+          "The bitwise XOR operation compares binary digits. Equal digits cancel to zero. An integer XOR itself is zero and XOR with zero keeps the integer. This lets you find an unpaired number in a list of pairs.",
+          "4 ^ 9 ^ 4 → 9"
+        ]
+      ],
+      "quiz": [
+        "When checking pairs, why look up a partner before inserting the current index?",
+        "To avoid pairing an item with itself",
+        "To sort the array",
+        "To count letters",
+        "Each partner must come from a different index."
+      ],
+      "tasks": [
+        25,
+        26,
+        27,
+        29,
+        28,
+        156,
+        157,
+        158,
+        159
+      ]
+    },
+    {
+      "num": "P3",
+      "title": "Two pointers and binary search",
+      "sections": [
+        [
+          "Move in from the edges",
+          "Put one index at zero and one at the last position. For a palindrome compare the letters at those positions. A mismatch ends the search. Otherwise advance the left index and decrease the right one.",
+          "level → eve → v"
+        ],
+        [
+          "Use sorted order",
+          "When a sorted pair has too small a sum, increasing the left index is the only useful move for that left value. If the sum is too large, decrease the right index. Stop when the two meet.",
+          "1  3  6  8    target 11\n1 + 8 is too small → try 3 + 8"
+        ],
+        [
+          "Halve a search",
+          "In an increasing array compare the middle value with the target. Remove the middle and all values on the impossible side. With inclusive bounds, continue while left is at most right. Repeated halving takes O(log n) comparisons.",
+          "left = 0     right = 6     mid = 3\nTarget is larger → left = 4"
+        ]
+      ],
+      "quiz": [
+        "After a middle value is too small, where does the new left boundary go?",
+        "mid + 1",
+        "mid - 1",
+        "Always zero",
+        "The middle itself cannot be the answer."
+      ],
+      "tasks": [
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "num": "P4",
+      "title": "Sliding windows",
+      "sections": [
+        [
+          "Identify a window",
+          "A window is a consecutive section. For length three start with the first three values. Keep their sum instead of recomputing it for every position.",
+          "[2  4  1]  8  →  2  [4  1  8]"
+        ],
+        [
+          "Slide by one",
+          "Add the incoming 8 and remove the outgoing 2. The sum changes from 7 to 13. Save the largest sum so far, starting with the first real window even when numbers are negative."
+        ],
+        [
+          "Adjust the length",
+          "When a letter repeats inside a window that must stay unique, move the left edge beyond its earlier occurrence. Never move the left edge backwards. For inclusive bounds, length is right minus left plus one.",
+          "abba → a → ab → b → ba"
+        ]
+      ],
+      "quiz": [
+        "A window sums to 7. Remove 2 and add 8. What is the next sum?",
+        "13",
+        "17",
+        "7",
+        "Subtract the old contribution before adding the new one."
+      ],
+      "tasks": [
+        33,
+        34
+      ]
+    },
+    {
+      "num": "P5",
+      "title": "Stacks and matching symbols",
+      "sections": [
+        [
+          "Last in, first out",
+          "Imagine stacking plates. A new item goes on top. Removing an item takes the most recent addition. For each opening bracket push the expected closer. A closing bracket must match the top.",
+          "( [ → stack holds ) then ]"
+        ],
+        [
+          "Guard the empty case",
+          "A closer with an empty stack fails immediately. A mismatched top fails too. At the end there must be no expected closers remaining. For adjacent duplicates, a match removes the previous character and can expose another pair."
+        ],
+        [
+          "Use a list as a stack",
+          "append adds to the end. Index -1 reads the top. pop removes and returns the top. An empty list is false in a condition.",
+          "st = []\nst.append(\"x\")\nif st:\n    st.pop()"
+        ]
+      ],
+      "quiz": [
+        "After pushing A then B, which comes off first?",
+        "B",
+        "A",
+        "Both",
+        "The most recent item is on top."
+      ],
+      "tasks": [
+        35,
+        36
+      ]
+    },
+    {
+      "num": "P6",
+      "title": "Dynamic programming",
+      "sections": [
+        [
+          "Reuse smaller answers",
+          "If the last stair move is either one or two steps, the total ways to reach a stair are the sum of the previous two counts. Start with one way to reach zero and one way to reach one.",
+          "stairs   0  1  2  3  4\nways     1  1  2  3  5"
+        ],
+        [
+          "Name what you remember",
+          "For a stock trade, remember the lowest price so far and the best profit. For a maximum consecutive sum, decide whether to extend the previous section or begin again. Keep a separate overall best.",
+          "current = larger of x and current + x"
+        ],
+        [
+          "Compare taking and skipping",
+          "For nonadjacent rewards, skipping a chest keeps the previous best. Taking it adds its value to the best from two places back. Save both previous values before updating. This uses constant extra space and a single scan.",
+          "rewards   2  5  4\nbest      2  5  6"
+        ]
+      ],
+      "quiz": [
+        "For rewards 2, 5, 4 with no adjacent choices, what is the maximum?",
+        "6",
+        "9",
+        "5",
+        "Take the first and the last for a total of six."
+      ],
+      "tasks": [
+        24,
+        37,
+        38,
+        39
+      ]
+    }
+  ],
+  "extra": [
+    {
+      "title": "Five more",
+      "task": "Return five more than the argument. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Inside the function the argument is named x. Return an expression using x."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nint transform(int x) {\n    return 0 /* edit here */;\n}\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << transform(n);\n    return 0;\n}",
+        "#include <iostream>\n\nint transform(int x) {\n    return x + 5;\n}\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << transform(n);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "7"
+        ],
+        [
+          "5",
+          "10"
+        ],
+        [
+          "0",
+          "5"
+        ]
+      ]
+    },
+    {
+      "title": "Make it negative",
+      "task": "Return the opposite of the argument. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Inside the function the argument is named x. Return an expression using x."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nint transform(int x) {\n    return 0 /* edit here */;\n}\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << transform(n);\n    return 0;\n}",
+        "#include <iostream>\n\nint transform(int x) {\n    return -x;\n}\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << transform(n);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "-2"
+        ],
+        [
+          "5",
+          "-5"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Repair a price",
+      "task": "A developer used n + 4 for n tickets at four coins each. Fix the calculation. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Write down the expected output for 2. Find the operation that gives it."
+      ],
+      "cpp": [
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << n * 4;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "8"
+        ],
+        [
+          "5",
+          "20"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Repair an average",
+      "task": "Find the integer mean of n and 6. Make the addition happen before division. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Write down the expected output for 2. Find the operation that gives it."
+      ],
+      "cpp": [
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (n + 6) / 2;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "4"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          "0",
+          "3"
+        ]
+      ]
+    },
+    {
+      "title": "At least five",
+      "task": "Print 1 if n is at least 5, otherwise 0. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use a comparison for a truth value. A literal such as 2.0 requests fractional division."
+      ],
+      "cpp": [
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (n >= 5);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "5",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Keep the fraction",
+      "task": "Display half of n without discarding a fraction. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use a comparison for a truth value. A literal such as 2.0 requests fractional division."
+      ],
+      "cpp": [
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << n / 2.0;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "1"
+        ],
+        [
+          "5",
+          "2.5"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Lowest bit",
+      "task": "Print the lowest bit of n. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use & to isolate a bit or ^ to flip it."
+      ],
+      "cpp": [
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (0 /* edit here */);\n    return 0;\n}",
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (n & 1);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "5",
+          "1"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Toggle the low bit",
+      "task": "Flip just the rightmost bit and display the resulting number. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use & to isolate a bit or ^ to flip it."
+      ],
+      "cpp": [
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (0 /* edit here */);\n    return 0;\n}",
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (n ^ 1);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "3"
+        ],
+        [
+          "5",
+          "4"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "title": "Bonus round",
+      "task": "Add the game namespace bonus to n. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Reach the constant with game::bonus."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nnamespace game { constexpr int bonus{3}; }\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\nnamespace game { constexpr int bonus{3}; }\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << n + game::bonus;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "5"
+        ],
+        [
+          "5",
+          "8"
+        ],
+        [
+          "0",
+          "3"
+        ]
+      ]
+    },
+    {
+      "title": "Multiply the prize",
+      "task": "Multiply n by the game bonus. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Reach the constant with game::bonus."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nnamespace game { constexpr int bonus{3}; }\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\nnamespace game { constexpr int bonus{3}; }\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << n * game::bonus;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "6"
+        ],
+        [
+          "5",
+          "15"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Safe division",
+      "task": "Display 10 divided by n as an integer. For zero display -1. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use condition ? safeAnswer : calculation. Only the selected expression runs."
+      ],
+      "cpp": [
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (0 /* edit here */);\n    return 0;\n}",
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (n == 0 ? -1 : 10 / n);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "5"
+        ],
+        [
+          "5",
+          "2"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ]
+    },
+    {
+      "title": "Limited seats",
+      "task": "Accept values from 1 to 4. Print n if accepted, or 0 otherwise. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use condition ? safeAnswer : calculation. Only the selected expression runs."
+      ],
+      "cpp": [
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (0 /* edit here */);\n    return 0;\n}",
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (n >= 1 && n <= 4 ? n : 0);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "2"
+        ],
+        [
+          "5",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Quarter points",
+      "task": "Divide points by 4 and retain the fraction. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Convert before division. For truncation cast the completed expression."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nusing Score = int;\nint main() {\n    int n{};\n    std::cin >> n;\n    Score points{n};\n    auto result = 0 /* edit here */;\n    std::cout << result;\n    return 0;\n}",
+        "#include <iostream>\n\nusing Score = int;\nint main() {\n    int n{};\n    std::cin >> n;\n    Score points{n};\n    auto result = static_cast<double>(points) / 4;\n    std::cout << result;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "0.5"
+        ],
+        [
+          "5",
+          "1.25"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Whole points",
+      "task": "Multiply points by 1.5 and truncate to an integer. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Convert before division. For truncation cast the completed expression."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nusing Score = int;\nint main() {\n    int n{};\n    std::cin >> n;\n    Score points{n};\n    auto result = 0 /* edit here */;\n    std::cout << result;\n    return 0;\n}",
+        "#include <iostream>\n\nusing Score = int;\nint main() {\n    int n{};\n    std::cin >> n;\n    Score points{n};\n    auto result = static_cast<int>(points * 1.5);\n    std::cout << result;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "3"
+        ],
+        [
+          "5",
+          "7"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Generic square",
+      "task": "Complete compute to square its argument. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Write the expression using x because n is local to main."
+      ],
+      "cpp": [
+        "#include <iostream>\n\ntemplate<typename T>\nT compute(T x) { return 0 /* edit here */; }\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << compute(n);\n    return 0;\n}",
+        "#include <iostream>\n\ntemplate<typename T>\nT compute(T x) { return x*x; }\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << compute(n);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "4"
+        ],
+        [
+          "5",
+          "25"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Generic triple",
+      "task": "Add the argument to itself three times. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Write the expression using x because n is local to main."
+      ],
+      "cpp": [
+        "#include <iostream>\n\ntemplate<typename T>\nT compute(T x) { return 0 /* edit here */; }\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << compute(n);\n    return 0;\n}",
+        "#include <iostream>\n\ntemplate<typename T>\nT compute(T x) { return x+x+x; }\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << compute(n);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "6"
+        ],
+        [
+          "5",
+          "15"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Double base",
+      "task": "Make scale double x. The program adds n to the constant result. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use x in the function. Calculate base for x equal to 3 before adding n."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nconstexpr int scale(int x) { return 0 /* edit here */; }\nconstexpr int base{scale(3)};\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << base + n;\n    return 0;\n}",
+        "#include <iostream>\n\nconstexpr int scale(int x) { return 2*x; }\nconstexpr int base{scale(3)};\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << base + n;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "8"
+        ],
+        [
+          "5",
+          "11"
+        ],
+        [
+          "0",
+          "6"
+        ]
+      ]
+    },
+    {
+      "title": "Square base",
+      "task": "Make scale square x. The program adds n to the constant result. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use x in the function. Calculate base for x equal to 3 before adding n."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nconstexpr int scale(int x) { return 0 /* edit here */; }\nconstexpr int base{scale(3)};\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << base + n;\n    return 0;\n}",
+        "#include <iostream>\n\nconstexpr int scale(int x) { return x*x; }\nconstexpr int base{scale(3)};\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << base + n;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "11"
+        ],
+        [
+          "5",
+          "14"
+        ],
+        [
+          "0",
+          "9"
+        ]
+      ]
+    },
+    {
+      "title": "Update by reference",
+      "task": "Increase n by 4 through alias. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Write an assignment through alias or through *p."
+      ],
+      "cpp": [
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    int& alias{n};\n    int* p{&n};\n    0 /* edit here */;\n    std::cout << n;\n    return 0;\n}",
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    int& alias{n};\n    int* p{&n};\n    alias += 4;\n    std::cout << n;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "6"
+        ],
+        [
+          "5",
+          "9"
+        ],
+        [
+          "0",
+          "4"
+        ]
+      ]
+    },
+    {
+      "title": "Update by pointer",
+      "task": "Triple the value stored at p. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Write an assignment through alias or through *p."
+      ],
+      "cpp": [
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    int& alias{n};\n    int* p{&n};\n    0 /* edit here */;\n    std::cout << n;\n    return 0;\n}",
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    int& alias{n};\n    int* p{&n};\n    *p *= 3;\n    std::cout << n;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "6"
+        ],
+        [
+          "5",
+          "15"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Box area",
+      "task": "Print the area of box b. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use b.w and b.h to read the two dimensions."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nstruct Box { int w; int h; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Box b{n, 3};\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\nstruct Box { int w; int h; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Box b{n, 3};\n    std::cout << b.w*b.h;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "6"
+        ],
+        [
+          "5",
+          "15"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Box outline",
+      "task": "Print its perimeter. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use b.w and b.h to read the two dimensions."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nstruct Box { int w; int h; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Box b{n, 3};\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\nstruct Box { int w; int h; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Box b{n, 3};\n    std::cout << 2*(b.w+b.h);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "10"
+        ],
+        [
+          "5",
+          "16"
+        ],
+        [
+          "0",
+          "6"
+        ]
+      ]
+    },
+    {
+      "title": "Read the meter",
+      "task": "Return the stored number from read. Read one integer n. Replace the marked part.",
+      "guide": [
+        "The stored field is value. The read function returns an expression using that field."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nclass Meter {\n    int value{0};\npublic:\n    void put(int x) { value = x; }\n    int read() const { return 0 /* edit here */; }\n};\nint main() {\n    int n{};\n    std::cin >> n;\n    Meter m;\n    m.put(n);\n    std::cout << m.read();\n    return 0;\n}",
+        "#include <iostream>\n\nclass Meter {\n    int value{0};\npublic:\n    void put(int x) { value = x; }\n    int read() const { return value; }\n};\nint main() {\n    int n{};\n    std::cin >> n;\n    Meter m;\n    m.put(n);\n    std::cout << m.read();\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "2"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Convert to cents",
+      "task": "Return the stored number multiplied by 100. Read one integer n. Replace the marked part.",
+      "guide": [
+        "The stored field is value. The read function returns an expression using that field."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nclass Meter {\n    int value{0};\npublic:\n    void put(int x) { value = x; }\n    int read() const { return 0 /* edit here */; }\n};\nint main() {\n    int n{};\n    std::cin >> n;\n    Meter m;\n    m.put(n);\n    std::cout << m.read();\n    return 0;\n}",
+        "#include <iostream>\n\nclass Meter {\n    int value{0};\npublic:\n    void put(int x) { value = x; }\n    int read() const { return value * 100; }\n};\nint main() {\n    int n{};\n    std::cin >> n;\n    Meter m;\n    m.put(n);\n    std::cout << m.read();\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "200"
+        ],
+        [
+          "5",
+          "500"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Starting bonus",
+      "task": "Initialize points to the argument plus 10. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use x to initialize points inside the colon list."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nclass Score {\n    int points;\npublic:\n    explicit Score(int x) : points{0 /* edit here */} {}\n    int get() const { return points; }\n};\nint main() {\n    int n{};\n    std::cin >> n;\n    Score s{n};\n    std::cout << s.get();\n    return 0;\n}",
+        "#include <iostream>\n\nclass Score {\n    int points;\npublic:\n    explicit Score(int x) : points{x+10} {}\n    int get() const { return points; }\n};\nint main() {\n    int n{};\n    std::cin >> n;\n    Score s{n};\n    std::cout << s.get();\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "12"
+        ],
+        [
+          "5",
+          "15"
+        ],
+        [
+          "0",
+          "10"
+        ]
+      ]
+    },
+    {
+      "title": "Starting cap",
+      "task": "Limit the initial points to at most 3. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use x to initialize points inside the colon list."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nclass Score {\n    int points;\npublic:\n    explicit Score(int x) : points{0 /* edit here */} {}\n    int get() const { return points; }\n};\nint main() {\n    int n{};\n    std::cin >> n;\n    Score s{n};\n    std::cout << s.get();\n    return 0;\n}",
+        "#include <iostream>\n\nclass Score {\n    int points;\npublic:\n    explicit Score(int x) : points{x > 3 ? 3 : x} {}\n    int get() const { return points; }\n};\nint main() {\n    int n{};\n    std::cin >> n;\n    Score s{n};\n    std::cout << s.get();\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "2"
+        ],
+        [
+          "5",
+          "3"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Center item",
+      "task": "Display the middle item of a. Read one integer n. Replace the marked part.",
+      "guide": [
+        "The middle item is a[1]. Use front() or back() on the object to select an end."
+      ],
+      "cpp": [
+        "#include <iostream>\n#include <array>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::array<int,3> a{4,n,8};\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n#include <array>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::array<int,3> a{4,n,8};\n    std::cout << a[1];\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "2"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Last pair",
+      "task": "Add the last two items. Read one integer n. Replace the marked part.",
+      "guide": [
+        "The middle item is a[1]. Use front() or back() on the object to select an end."
+      ],
+      "cpp": [
+        "#include <iostream>\n#include <array>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::array<int,3> a{4,n,8};\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n#include <array>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::array<int,3> a{4,n,8};\n    std::cout << a[1]+a.back();\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "10"
+        ],
+        [
+          "5",
+          "13"
+        ],
+        [
+          "0",
+          "8"
+        ]
+      ]
+    },
+    {
+      "title": "Space used",
+      "task": "Print the number of stored elements. Read one integer n. Replace the marked part.",
+      "guide": [
+        "size() works even when the vector is empty. Each stored number is 4."
+      ],
+      "cpp": [
+        "#include <iostream>\n#include <vector>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::vector<int> data(n, 4);\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n#include <vector>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::vector<int> data(n, 4);\n    std::cout << data.size();\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "2"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Contents total",
+      "task": "Find the total of n copies of 4 using the vector length. Read one integer n. Replace the marked part.",
+      "guide": [
+        "size() works even when the vector is empty. Each stored number is 4."
+      ],
+      "cpp": [
+        "#include <iostream>\n#include <vector>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::vector<int> data(n, 4);\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n#include <vector>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::vector<int> data(n, 4);\n    std::cout << data.size()*4;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "8"
+        ],
+        [
+          "5",
+          "20"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Lambda discount",
+      "task": "Return x minus one. Read one integer n. Replace the marked part.",
+      "guide": [
+        "The lambda parameter is x. Return its transformed value."
+      ],
+      "cpp": [
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    auto change = [](int x) { return 0 /* edit here */; };\n    std::cout << change(n);\n    return 0;\n}",
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    auto change = [](int x) { return x-1; };\n    std::cout << change(n);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "1"
+        ],
+        [
+          "5",
+          "4"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ]
+    },
+    {
+      "title": "Lambda cube",
+      "task": "Return the cube of x. Read one integer n. Replace the marked part.",
+      "guide": [
+        "The lambda parameter is x. Return its transformed value."
+      ],
+      "cpp": [
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    auto change = [](int x) { return 0 /* edit here */; };\n    std::cout << change(n);\n    return 0;\n}",
+        "#include <iostream>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    auto change = [](int x) { return x*x*x; };\n    std::cout << change(n);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "8"
+        ],
+        [
+          "5",
+          "125"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Add scores",
+      "task": "Implement addition of the two scores. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Read the two fields with a.value and b.value."
+      ],
+      "cpp": [
+        "#include <iostream>\n#include <algorithm>\n\nstruct Score { int value; };\nScore operator+(Score a, Score b) { return Score{0 /* edit here */}; }\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (Score{n} + Score{3}).value;\n    return 0;\n}",
+        "#include <iostream>\n#include <algorithm>\n\nstruct Score { int value; };\nScore operator+(Score a, Score b) { return Score{a.value+b.value}; }\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (Score{n} + Score{3}).value;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "5"
+        ],
+        [
+          "5",
+          "8"
+        ],
+        [
+          "0",
+          "3"
+        ]
+      ]
+    },
+    {
+      "title": "Bounded scores",
+      "task": "For a game capped at 6, add the two values and cap the result at 6. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Read the two fields with a.value and b.value."
+      ],
+      "cpp": [
+        "#include <iostream>\n#include <algorithm>\n\nstruct Score { int value; };\nScore operator+(Score a, Score b) { return Score{0 /* edit here */}; }\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (Score{n} + Score{3}).value;\n    return 0;\n}",
+        "#include <iostream>\n#include <algorithm>\n\nstruct Score { int value; };\nScore operator+(Score a, Score b) { return Score{std::min(6,a.value+b.value)}; }\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << (Score{n} + Score{3}).value;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "5"
+        ],
+        [
+          "5",
+          "6"
+        ],
+        [
+          "0",
+          "3"
+        ]
+      ]
+    },
+    {
+      "title": "Read the new owner",
+      "task": "Print the integer held by the new owner. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Read the value through *second. Test first as a condition without dereferencing it."
+      ],
+      "cpp": [
+        "#include <iostream>\n#include <memory>\n#include <utility>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    auto first = std::make_unique<int>(n);\n    auto second = std::move(first);\n    std::cout << (0 /* edit here */);\n    return 0;\n}",
+        "#include <iostream>\n#include <memory>\n#include <utility>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    auto first = std::make_unique<int>(n);\n    auto second = std::move(first);\n    std::cout << (*second);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "2"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Verify the transfer",
+      "task": "If first is empty print the owned integer plus one. Otherwise print -1. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Read the value through *second. Test first as a condition without dereferencing it."
+      ],
+      "cpp": [
+        "#include <iostream>\n#include <memory>\n#include <utility>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    auto first = std::make_unique<int>(n);\n    auto second = std::move(first);\n    std::cout << (0 /* edit here */);\n    return 0;\n}",
+        "#include <iostream>\n#include <memory>\n#include <utility>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    auto first = std::make_unique<int>(n);\n    auto second = std::move(first);\n    std::cout << (first ? -1 : *second + 1);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "3"
+        ],
+        [
+          "5",
+          "6"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "title": "Horizontal position",
+      "task": "Read the x coordinate from the player. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Follow p to pos, then select x or y."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nstruct Point { int x; int y; };\nstruct Player { Point pos; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Player p{{n, 4}};\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\nstruct Point { int x; int y; };\nstruct Player { Point pos; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Player p{{n, 4}};\n    std::cout << p.pos.x;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "2"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Coordinate sum",
+      "task": "Add both coordinates from the player. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Follow p to pos, then select x or y."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nstruct Point { int x; int y; };\nstruct Player { Point pos; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Player p{{n, 4}};\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\nstruct Point { int x; int y; };\nstruct Player { Point pos; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Player p{{n, 4}};\n    std::cout << p.pos.x+p.pos.y;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "6"
+        ],
+        [
+          "5",
+          "9"
+        ],
+        [
+          "0",
+          "4"
+        ]
+      ]
+    },
+    {
+      "title": "Item price",
+      "task": "Print the inherited price of the book. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use b.price for the inherited member and b.fee for the new one."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nstruct Item { int price{0}; };\nstruct Book : public Item { int fee{2}; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Book b;\n    b.price = n;\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\nstruct Item { int price{0}; };\nstruct Book : public Item { int fee{2}; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Book b;\n    b.price = n;\n    std::cout << b.price;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "2"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Delivery cost",
+      "task": "Add the book fee to its inherited price. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Use b.price for the inherited member and b.fee for the new one."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nstruct Item { int price{0}; };\nstruct Book : public Item { int fee{2}; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Book b;\n    b.price = n;\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\nstruct Item { int price{0}; };\nstruct Book : public Item { int fee{2}; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Book b;\n    b.price = n;\n    std::cout << b.price+b.fee;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "4"
+        ],
+        [
+          "5",
+          "7"
+        ],
+        [
+          "0",
+          "2"
+        ]
+      ]
+    },
+    {
+      "title": "Double reward",
+      "task": "Override the rule to double its argument. Read one integer n. Replace the marked part.",
+      "guide": [
+        "The override receives the input as x."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nstruct Rule { virtual int apply(int x) const { return x; }\n    virtual ~Rule() = default; };\nstruct Bonus : Rule { int apply(int x) const override { return 0 /* edit here */; } };\nint main() {\n    int n{};\n    std::cin >> n;\n    Bonus b;\n    const Rule& r{b};\n    std::cout << r.apply(n);\n    return 0;\n}",
+        "#include <iostream>\n\nstruct Rule { virtual int apply(int x) const { return x; }\n    virtual ~Rule() = default; };\nstruct Bonus : Rule { int apply(int x) const override { return 2*x; } };\nint main() {\n    int n{};\n    std::cin >> n;\n    Bonus b;\n    const Rule& r{b};\n    std::cout << r.apply(n);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "4"
+        ],
+        [
+          "5",
+          "10"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Minimum reward",
+      "task": "Override the rule so the result is at least 3. Read one integer n. Replace the marked part.",
+      "guide": [
+        "The override receives the input as x."
+      ],
+      "cpp": [
+        "#include <iostream>\n\nstruct Rule { virtual int apply(int x) const { return x; }\n    virtual ~Rule() = default; };\nstruct Bonus : Rule { int apply(int x) const override { return 0 /* edit here */; } };\nint main() {\n    int n{};\n    std::cin >> n;\n    Bonus b;\n    const Rule& r{b};\n    std::cout << r.apply(n);\n    return 0;\n}",
+        "#include <iostream>\n\nstruct Rule { virtual int apply(int x) const { return x; }\n    virtual ~Rule() = default; };\nstruct Bonus : Rule { int apply(int x) const override { return x < 3 ? 3 : x; } };\nint main() {\n    int n{};\n    std::cin >> n;\n    Bonus b;\n    const Rule& r{b};\n    std::cout << r.apply(n);\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "3"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          "0",
+          "3"
+        ]
+      ]
+    },
+    {
+      "title": "Pair product",
+      "task": "Multiply the two fields of p. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Both members have type int here. Select them with the dot operator."
+      ],
+      "cpp": [
+        "#include <iostream>\n\ntemplate<typename T>\nstruct Pair { T a; T b; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Pair<int> p{n, 2};\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\ntemplate<typename T>\nstruct Pair { T a; T b; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Pair<int> p{n, 2};\n    std::cout << p.a*p.b;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "4"
+        ],
+        [
+          "5",
+          "10"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Pair difference",
+      "task": "Subtract the second member from the first. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Both members have type int here. Select them with the dot operator."
+      ],
+      "cpp": [
+        "#include <iostream>\n\ntemplate<typename T>\nstruct Pair { T a; T b; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Pair<int> p{n, 2};\n    std::cout << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n\ntemplate<typename T>\nstruct Pair { T a; T b; };\nint main() {\n    int n{};\n    std::cin >> n;\n    Pair<int> p{n, 2};\n    std::cout << p.a-p.b;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "5",
+          "3"
+        ],
+        [
+          "0",
+          "-2"
+        ]
+      ]
+    },
+    {
+      "title": "Reject zero",
+      "task": "Throw for zero so the existing handler prints bad. Otherwise print n. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Replace the marked condition with the rule for rejecting input."
+      ],
+      "cpp": [
+        "#include <iostream>\n#include <stdexcept>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    try {\n        if (0 /* edit here */) throw std::invalid_argument(\"bad\");\n        std::cout << n;\n    } catch (const std::exception& e) { std::cout << e.what(); }\n    return 0;\n}",
+        "#include <iostream>\n#include <stdexcept>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    try {\n        if (n == 0) throw std::invalid_argument(\"bad\");\n        std::cout << n;\n    } catch (const std::exception& e) { std::cout << e.what(); }\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "2"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          "0",
+          "bad"
+        ]
+      ]
+    },
+    {
+      "title": "Reject oversized input",
+      "task": "Throw for values above 4. Otherwise print n. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Replace the marked condition with the rule for rejecting input."
+      ],
+      "cpp": [
+        "#include <iostream>\n#include <stdexcept>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    try {\n        if (0 /* edit here */) throw std::invalid_argument(\"bad\");\n        std::cout << n;\n    } catch (const std::exception& e) { std::cout << e.what(); }\n    return 0;\n}",
+        "#include <iostream>\n#include <stdexcept>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    try {\n        if (n > 4) throw std::invalid_argument(\"bad\");\n        std::cout << n;\n    } catch (const std::exception& e) { std::cout << e.what(); }\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "2"
+        ],
+        [
+          "5",
+          "bad"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "title": "Half price",
+      "task": "Display half of n with two decimal places. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Divide by a decimal value to avoid integer division. Formatting is already set."
+      ],
+      "cpp": [
+        "#include <iostream>\n#include <iomanip>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << std::fixed << std::setprecision(2) << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n#include <iomanip>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << std::fixed << std::setprecision(2) << n/2.0;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "1.00"
+        ],
+        [
+          "5",
+          "2.50"
+        ],
+        [
+          "0",
+          "0.00"
+        ]
+      ]
+    },
+    {
+      "title": "Cents to coins",
+      "task": "Treat n as cents. Print the amount in coins with two decimals. Read one integer n. Replace the marked part.",
+      "guide": [
+        "Divide by a decimal value to avoid integer division. Formatting is already set."
+      ],
+      "cpp": [
+        "#include <iostream>\n#include <iomanip>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << std::fixed << std::setprecision(2) << 0 /* edit here */;\n    return 0;\n}",
+        "#include <iostream>\n#include <iomanip>\n\n\nint main() {\n    int n{};\n    std::cin >> n;\n    std::cout << std::fixed << std::setprecision(2) << n/100.0;\n    return 0;\n}",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "0.02"
+        ],
+        [
+          "5",
+          "0.05"
+        ],
+        [
+          "0",
+          "0.00"
+        ]
+      ]
+    },
+    {
+      "title": "Safe sharing",
+      "task": "Divide ten items among n people. Show -1 for zero people. Replace the marked expression.",
+      "guide": [
+        "Use // with n as the divisor."
+      ],
+      "py": [
+        "n = int(input())\ntry:\n    answer = None  # edit here\nexcept ZeroDivisionError:\n    answer = -1\nprint(answer)",
+        "n = int(input())\ntry:\n    answer = 10 // n\nexcept ZeroDivisionError:\n    answer = -1\nprint(answer)",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "5"
+        ],
+        [
+          "5",
+          "2"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ]
+    },
+    {
+      "title": "Safe remainder",
+      "task": "Print the remainder of 12 divided by n. Show -1 for zero. Replace the marked expression.",
+      "guide": [
+        "Use // with n as the divisor."
+      ],
+      "py": [
+        "n = int(input())\ntry:\n    answer = None  # edit here\nexcept ZeroDivisionError:\n    answer = -1\nprint(answer)",
+        "n = int(input())\ntry:\n    answer = 12 % n\nexcept ZeroDivisionError:\n    answer = -1\nprint(answer)",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "5",
+          "2"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ]
+    },
+    {
+      "title": "Score bonus",
+      "task": "Return the score plus three. Replace the marked expression.",
+      "guide": [
+        "Read the stored number as self.points."
+      ],
+      "py": [
+        "class Score:\n    def __init__(self, n):\n        self.points = n\n    def result(self):\n        return None  # edit here\n\ns = Score(int(input()))\nprint(s.result())",
+        "class Score:\n    def __init__(self, n):\n        self.points = n\n    def result(self):\n        return self.points + 3\n\ns = Score(int(input()))\nprint(s.result())",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "5"
+        ],
+        [
+          "5",
+          "8"
+        ],
+        [
+          "0",
+          "3"
+        ]
+      ]
+    },
+    {
+      "title": "Score multiplier",
+      "task": "Return twice the score. Replace the marked expression.",
+      "guide": [
+        "Read the stored number as self.points."
+      ],
+      "py": [
+        "class Score:\n    def __init__(self, n):\n        self.points = n\n    def result(self):\n        return None  # edit here\n\ns = Score(int(input()))\nprint(s.result())",
+        "class Score:\n    def __init__(self, n):\n        self.points = n\n    def result(self):\n        return self.points * 2\n\ns = Score(int(input()))\nprint(s.result())",
+        "",
+        ""
+      ],
+      "tests": [
+        [
+          "2",
+          "4"
+        ],
+        [
+          "5",
+          "10"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    }
+  ]
+}

@@ -18,13 +18,14 @@ const paths={
 function icon(k){return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`}
 const robot='<canvas class="avatar" width="24" height="24"></canvas>',langs={py:'Python',cpp:'C++'},esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let B,W,L,S,today,page='Learn',selected=-1,index=-1,busy=false,checking=false,lang,key,xp,streak
-const meter=(n,m)=>`<div class="meter"><div style="width:${Math.min(100,n/m*100)}%"></div></div>`,id=i=>lang+i,passed=i=>!!S.done[id(i)],points=i=>i>=40?10:10+5*Math.floor(i/5)+(i%5===4?10:0),next=()=>L.slice(0,40).findIndex((_,i)=>!passed(i))
+const meter=(n,m)=>`<div class="meter"><div style="width:${Math.min(100,n/m*100)}%"></div></div>`,id=i=>lang+i,passed=i=>!!S.done[id(i)],points=i=>i>=40?10:10+5*Math.floor(i/5)+(i%5===4?10:0)
 function day(offset){let d=new Date(today+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10)}
 let neuralReady=false
-function init([course,state,date,available=false]){
+function init([course,state,date,available=false,content]){
+ book=content
  neuralReady=available
- B=course.slice(8);W=course.slice(0,8); L=course.flatMap(w=>w.lessons);today=date
- S={speed:1,music:true,musicVolume:22,effects:true,narrate:true,volume:55,motion:true,lang:'py',done:{},draft:{},days:{},...state}
+ B=course.slice(8);W=course.slice(0,8); L=course.flatMap(w=>w.lessons).concat(book.extra);today=date
+ S={checks:{},reading:{},speed:1,music:true,musicVolume:22,effects:true,narrate:true,volume:55,motion:true,lang:'py',done:{},draft:{},days:{},...state}
  delete S.voice
  lang=S.lang;document.body.classList.toggle('still',!S.motion);home()
 }
@@ -34,36 +35,28 @@ function bar(){
  $('header').innerHTML=`<div class="bar"><div class="brand"><img src="icon.svg"><div>Byte<span>Quest</span></div></div><nav>${['Learn','Practice','Achievements'].map(p=>`<button class="${page===p?'active':''}" onclick="home('${p}')">${icon(p)}${p}</button>`).join('')}</nav><div class="stats"><button class="sound" aria-label="Sound and motion settings" title="Sound and motion" onclick="soundPanel()">${icon(S.volume&&(S.effects||S.narrate||(S.music&&S.musicVolume))?'speaker':'mute')}</button><span class="orange" title="Day streak">${icon('fire')} ${streak}</span><span class="gold">${icon('xp')} ${xp} XP</span></div></div>`
 }
 function toggle(){return `<div class="switch">${Object.keys(langs).map(k=>`<button onclick="switchTo('${k}')" class="${lang===k?'selected':''}">${k==='py'?'<svg viewBox="0 0 24 24"><path fill="#62afff" d="M5 9V4Q5 1 12 1T19 4V12H9Q5 12 5 17H3Q0 17 0 12T3 7H12V6H5"/><path fill="#ffd45c" d="M19 15V20Q19 23 12 23T5 20V16Q5 13 9 13H20V7H21Q24 7 24 12T21 17H12V18H19"/><circle cx="9" cy="4" r="1"/><circle cx="15" cy="20" r="1"/></svg>':'<svg viewBox="0 0 24 24"><path fill="#528ad3" d="M12 0L23 6V18L12 24L1 18V6Z"/><text x="3" y="15" fill="white" font-size="10" font-weight="bold">C++</text></svg>'}${langs[k]}</button>`).join('')}</div>`}
-function switchTo(k){S.lang=lang=k;save();home(page)}
+function switchTo(k){if(busy)return;S.lang=lang=k;save();home(page)}
 function rail(){
  let start=(new Date(today).getUTCDay()+6)%7,n=Object.keys(S.days[today]||{}).length,level=Math.floor(xp/100)
  return `<aside><div class="card"><div class="flex">${robot}<div><div class="label">Level ${level+1}</div><h3>${['Code Rookie','Bug Hunter','Code Explorer','Logic Builder','Puzzle Solver','Algorithm Ace'][Math.min(5,Math.floor(level/2))]}</h3></div></div>${meter(xp%100,100)}<div class="line"><small>${xp%100} / 100 XP</small><small>Level ${level+2}</small></div></div>
- <button class="block labLink" onclick="launchLab()"><span class="labIcon">${icon('play')}</span><span class="grow">Byte’s playground<small>Step through code visually</small></span>${icon('right')}</button><button class="block" onclick="coach()"><span class="mint">${icon("chat")}</span><span class="grow">Ask Byte<small style="display:block;margin-top:4px">Your offline coding buddy</small></span>${icon("right")}</button><div class="card"><div class="line"><h2>Daily quests</h2><span class="mint">${icon('target')}</span></div>${[['Learn','Solve a lesson',1,'#63bbff'],['terminal','Solve 3 lessons',3,'#b598ff'],['star','Solve 5 lessons',5,'#ffca57']].map(([k,title,m,color])=>`<div class="flex quest"><div class="tile" style="background:${color}18;color:${color}">${icon(k)}</div><div class="grow"><div class="line">${title}<small>${Math.min(n,m)}/${m}</small></div>${meter(n,m)}</div></div>`).join('')}</div>
+ <button class="block labLink" onclick="launchLab()"><span class="labIcon">${icon('play')}</span><span class="grow">Byte’s playground<small>Step through code visually</small></span>${icon('right')}</button><button class="block" onclick="coach()"><span class="mint">${icon("chat")}</span><span class="grow">Ask Byte<small style="display:block;margin-top:4px">Your offline coding buddy</small></span>${icon("right")}</button><div class="card"><div class="line"><h2>Daily quests</h2><span class="mint">${icon('target')}</span></div>${[['Learn','Solve a lesson',1,'#99c6a3'],['terminal','Solve 3 lessons',3,'#e3a29a'],['star','Solve 5 lessons',5,'#d8c394']].map(([k,title,m,color])=>`<div class="flex quest"><div class="tile" style="background:${color}18;color:${color}">${icon(k)}</div><div class="grow"><div class="line">${title}<small>${Math.min(n,m)}/${m}</small></div>${meter(n,m)}</div></div>`).join('')}</div>
  <div class="card"><div class="line"><h2>Day streak</h2><div class="stats orange"><span>${icon('fire')} ${streak}</span></div></div><div class="week">${[...'MTWTFSS'].map((d,i)=>`<div class="day ${i===start?'today':''} ${S.days[day(i-start)]?'hit':''}">${d}<div>${S.days[day(i-start)]?icon('check'):''}</div></div>`).join('')}</div><p class="dim small" style="margin-top:16px">${n?'Come back tomorrow to keep it going!':streak?'Solve a lesson to keep your streak.':'Solve a lesson to start your streak.'}</p></div></aside>`
 }
 function home(p='Learn',w=-1){
  if(busy)return
  closePop();page=p;index=-1;bar();window.scrollTo(0,0)
- let cur=next(),world=cur<0?W.length-1:Math.floor(cur/5)
- selected=w<0?world:w
- let a=W[selected],count=a.lessons.filter((_,j)=>passed(selected*5+j)).length
+ window.noteWatcher?.disconnect()
+ currentChapter=-1
  let main=$('main')
  if(p==='Learn'){
- main.innerHTML=`<div class="layout"><div><div class="line heading"><h1>Learning path</h1>${toggle()}</div>
- <div class="hero"><span class="glints" aria-hidden="true"></span><canvas width="300" height="76"></canvas><button class="jump" title="Tap Byte for a tip" aria-label="Tap Byte for a tip" onclick="meetByte()"><span>Tap me!</span></button><div class="label">World ${String(selected+1).padStart(2,'0')} &nbsp; / &nbsp; 08</div><h2>${a.title}</h2><p>${a.desc}</p><div class="flex">${meter(count,5)} ${count} / 5 steps</div></div>
- <div class="path">${a.lessons.map((l,j)=>{
- let i=selected*5+j,status=passed(i)?'done':cur===i?'current':'locked'
- return `<button class="row ${status}" onclick="openLesson(${i})"><span class="tile">${icon(passed(i)?'check':['terminal','keyboard','chat','math','Achievements'][j])}</span><span class="grow"><span class="label">${j===4?'Milestone':'Step '+(j+1)}</span><h3>${l.title}</h3></span><span class="reward">${icon('xp')} ${points(i)} XP</span>${cur===i?`<span class="primary flex">${S.draft[id(i)]!==undefined?'Resume':'Start'} ${icon('right')}</span>`:icon(passed(i)?'right':'lock')}</button>`}).join('')}</div>
- <h2 style="margin:24px 0 16px">All worlds</h2>${W.map((v,j)=>`<button class="block" onclick="home('Learn',${j})"><span class="dim">0${j+1}</span><span class="grow">${v.title}<p class="dim small">${v.desc}</p></span>${icon(j>world?'lock':j<world||cur<0?'check':'right')}</button>`).join('')}</div>${rail()}</div>`
- draw($('.hero canvas'),false,selected);draw($('.avatar'),true)
- $('.avatar').onclick=coach
+ drawMap(w)
  }else if(p==='Practice'){
- main.innerHTML=`<div class="page"><div class="line"><h1>Practice</h1>${toggle()}</div><p class="dim">Choose any drill or replay a solved step. Practice counts toward your streak and daily quests. XP is awarded once.</p>${bank()}<h2 style="margin:26px 0 14px">Path review</h2>${L.slice(0,40).map((l,i)=>passed(i)?`<button class="block" onclick="openLesson(${i})">${icon('reset')}<span class="grow">${l.title}</span><small>${W[Math.floor(i/5)].title}</small></button>`:'').join('')||`<div class="card"><h2>Your first challenge awaits</h2><p style="margin:15px 0">Solve Hello, World! to add it to your practice list.</p><button class="primary" onclick="home();openLesson(0)">Start learning ${icon('right')}</button></div>`}</div>`
+ main.innerHTML=`<div class="page"><div class="line"><h1>Practice</h1>${toggle()}</div><p class="dim">Choose any drill or replay a solved step. Practice counts toward your streak and daily quests. XP is awarded once.</p>${bank()}<h2 style="margin:26px 0 14px">Core problem review</h2>${L.slice(0,40).map((l,i)=>passed(i)?`<button class="block" onclick="openLesson(${i})">${icon('reset')}<span class="grow">${l.title}</span><small>${W[Math.floor(i/5)].title}</small></button>`:'').join('')||`<div class="card"><h2>Your first challenge awaits</h2><p style="margin:15px 0">Solve Hello, World! to add it to your practice list.</p><button class="primary" onclick="home();openLesson(0)">Start learning ${icon('right')}</button></div>`}</div>`
  draw($('.page .avatar'),true)
  }else{
  let total=Object.keys(S.done).length
- let badges=[['First spark','Solve your first step',total>=1],['Bilingual','Solve a step in each language',["py","cpp"].every(k=>Object.keys(S.done).some(v=>v.startsWith(k)))],['On fire','Learn for 3 days in a row',Object.keys(S.days).some(d=>[1,2].every(n=>S.days[new Date(+new Date(d)-n*86400000).toISOString().slice(0,10)]))],['Centurion','Earn 100 XP',xp>=100],...Object.keys(langs).flatMap(k=>W.map((a,j)=>[a.title,langs[k]+' · Complete world '+(j+1),S.done[k+(j*5+4)]]))]
- main.innerHTML=`<div class="page"><h1>Achievements</h1><p class="dim">${badges.filter(b=>b[2]).length} of ${badges.length} badges earned · ${total} / 320 problems solved</p><div class="badge">${badges.map(([title,desc,ok])=>`<div class="card flex ${ok?'':'locked'}"><div class="tile">${icon(ok?'Achievements':'lock')}</div><div><h3>${title}</h3><small>${desc}</small></div></div>`).join('')}</div></div>`
+ let badges=[['Chapter scholar','Complete any chapter',Object.keys(langs).some(k=>book[k].some(c=>S.checks[k+':'+c.num]&&c.tasks.slice(0,c.num.startsWith('P')?4:3).every(i=>S.done[k+i])))],['First spark','Solve your first step',total>=1],['Bilingual','Solve a step in each language',["py","cpp"].every(k=>Object.keys(S.done).some(v=>v.startsWith(k)))],['On fire','Learn for 3 days in a row',Object.keys(S.days).some(d=>[1,2].every(n=>S.days[new Date(+new Date(d)-n*86400000).toISOString().slice(0,10)]))],['Centurion','Earn 100 XP',xp>=100],...Object.keys(langs).flatMap(k=>W.map((a,j)=>[a.title,langs[k]+' · Solve '+L[j*5+4].title,S.done[k+(j*5+4)]]))]
+ main.innerHTML=`<div class="page"><h1>Achievements</h1><p class="dim">${badges.filter(b=>b[2]).length} of ${badges.length} badges earned · ${total} / 372 problems solved</p><div class="badge">${badges.map(([title,desc,ok])=>`<div class="card flex ${ok?'':'locked'}"><div class="tile">${icon(ok?'Achievements':'lock')}</div><div><h3>${title}</h3><small>${desc}</small></div></div>`).join('')}</div></div>`
  }
 }
 function closePop(){pauseLab();silence();$('#modal').innerHTML=''}
@@ -77,7 +70,7 @@ function pop(title,msg,buttons){
 let group=-1,feedback='',review=false
 function bank(){
  let offset=40
- return `<div class="line"><h2>Problem library</h2><span class="chip">${L.slice(40).filter((_,j)=>passed(j+40)).length} / 120 solved</span></div>
+ return `<div class="line"><h2>Problem library</h2><span class="chip">${L.slice(40,160).filter((_,j)=>passed(j+40)).length} / 120 solved</span></div>
  ${quizCard()}<input id="search" type="search" placeholder="Search by problem or topic" aria-label="Search problems" oninput="filterBank(this.value)">
  <div id="library">${B.map((a,j)=>{
  let start=offset;offset+=a.lessons.length
@@ -94,14 +87,9 @@ function filterBank(q){
  d.hidden=!hits;d.open=!!q&&!!hits
  }
 }
-function coach(){
- let n=next()
- pop("Hi, I’m Byte!",n===-1?'You finished the path! Try the interview problems in Practice.':`Let’s try “${L[n].title}”. ${n===0?'I’ll walk you through your first line of code.':'Start with the example, then change the code. Ask me for a hint whenever you get stuck.'}`,`<button class="secondary" onclick="closePop()">Later</button><button class="primary" onclick="${n<0?"home('Practice')":'openLesson('+n+')'}">${n<0?'Practice':'Let’s go'}</button>`)
- say('Hi, I am Byte! '+$('.popup p').innerText)
-}
 function guide(l){return l.guide[0]+' '+(l.guide[lang==='py'?1:2]||'')}
 function help(mode){
- let l=L[index],s=l[lang],msg=guide(l),code=$('#code').value
+ let l=L[index],s=l[lang],msg=esc(guide(l)),code=$('#code').value
  if(mode===1)msg=index<40?`Find this part of the starter code. <pre>${esc(s[2])}</pre>${index===0?'Replace Hi with Hello, World! Keep the quotes.':esc(l.guide[0])}`:esc(guide(l))
  if(mode===2){
  let err=feedback
@@ -115,11 +103,15 @@ function help(mode){
 }
 function openLesson(i){
  if(busy)return
- if(i<40&&!passed(i)&&i!==next())return pop(L[i].title,`${L[i].task} Finish “${L[next()].title}” to keep moving toward this step.`,`<button class="secondary" onclick="closePop()">Close</button><button class="primary" onclick="openLesson(next())">Continue</button>`)
- closePop();index=i;key=id(i);feedback='';review=passed(i)&&page==='Practice'
+ closePop()
+ if(page==='Learn'&&currentChapter<0)return study(chapters().findIndex(c=>c.tasks.includes(i)))
+ index=i;key=id(i);feedback='';review=passed(i)&&page==='Practice'
  let l=L[i],s=l[lang],code=review?s[0]:S.draft[key]??s[0]
- $('main').innerHTML=`<div class="line" style="margin:18px 0"><button onclick="back()">${icon('back')} ${page==='Practice'?'Practice':'Learning path'}</button><span class="chip">${passed(i)?'Review':'+'+points(i)+' XP'}</span></div>
- <div class="lesson"><section class="card"><div class="label">${i<40?W[Math.floor(i/5)].title+' · Step '+(i%5+1):'Practice · '+langs[lang]}</div><h1>${l.title}</h1><p>${esc(l.task)}</p>
+ const inline=page==='Learn'
+ if(inline){workout();$('.studyGrid').classList.add('editing')}
+ const host=inline?$('#exercise'):$('main')
+ host.innerHTML=`<div class="line" style="margin:18px 0"><button onclick="back()">${icon('back')} ${page==='Practice'?'Practice':'Chapter notes'}</button><span class="chip">${passed(i)?'Review':'+'+points(i)+' XP'}</span></div>
+ <div class="lesson"><section class="card"><div class="label">${inline?stageTitle(chapters()[currentChapter]):'Practice'} · ${langs[lang]}</div><h1>${l.title}</h1><p>${esc(l.task)}</p>
  <div class="flex" style="margin:18px 0 9px">${robot}<div><b>Byte</b><br><small>Offline tutor</small></div><button class="listen secondary" onclick="lessonVoice()">▶ Listen</button></div><div id="reply">${esc(guide(l))}</div>
  <div class="choices">${['Explain','Hint','Check my mistake','Solution','Example'].map((v,j)=>`<button onclick="help(${j})">${v}</button>`).join('')}</div>
  <button class="demo" onclick="launchLab(index===4?1:index>=10&&index<15?2:index>=20&&index<40?3:0)">${icon('play')} Byte’s playground</button>
@@ -129,16 +121,25 @@ function openLesson(i){
  <div class="pad tools"><label for="stdin">Input <small> · Edit to try your own values</small></label><textarea spellcheck="false" id="stdin" rows="${Math.max(1,l.tests[0][0].split('\n').length)}" placeholder="No input needed"></textarea>
  <div class="line"><button class="secondary" onclick="run(false)">${icon('play')} Run code</button><button class="primary" onclick="run(true)">Check answer ${icon('check')}</button></div></div>
  <div class="pad" id="result" aria-live="polite"><small>Output will appear here. Ctrl + Enter runs your code.</small></div></section></div>`
- draw($('.lesson .avatar'),true);let ed=$('#code');ed.value=code;$('#stdin').value=l.tests[0][0]
+ draw($('.lesson .avatar'),true);let ed=$('#code')
+ if(lang==='cpp'&&(code.includes('bits/stdc++.h')||S.previousDrafts?.[key])){
+    const saved=S.previousDrafts?.[key]??code
+    if(code.includes('bits/stdc++.h'))code=s[0]
+    const backup=document.createElement('details')
+    backup.innerHTML='<summary>Previous draft with the old header</summary><pre>'+esc(saved)+'</pre>'
+    $('.editor').append(backup)
+    S.previousDrafts??={};S.previousDrafts[key]=saved;save()
+ }
+ ed.value=code;$('#stdin').value=l.tests[0][0]
  ed.oninput=()=>{if(!review){S.draft[key]=ed.value;save()}}
  ed.onkeydown=e=>{
  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();ed.setRangeText('    ',ed.selectionStart,ed.selectionEnd,'end');ed.oninput()}
  if(e.key==='Enter'&&e.ctrlKey){e.preventDefault();run(false)}
  }
- window.scrollTo(0,0)
+ if(inline)requestAnimationFrame(()=>host.scrollIntoView({block:'start'}));else window.scrollTo(0,0)
  effect('start');say(l.title+'. '+l.task)
 }
-function back(){if(busy)return;home(page,index<40?Math.floor(index/5):-1);if(page==='Practice'&&group>=0)document.querySelector('#library details[open]')?.scrollIntoView()}
+function back(){if(busy)return;if(page==='Learn')return study(currentChapter,'note0');home(page,index<40?Math.floor(index/5):-1);if(page==='Practice'&&group>=0)document.querySelector('#library details[open]')?.scrollIntoView()}
 function resetCode(){
  if(!busy)pop('Reset this code?','Your current edits will be replaced with the starter code.',`<button class="secondary" onclick="closePop()">Cancel</button><button class="primary" onclick="restore()">Reset</button>`)
 }
@@ -172,10 +173,10 @@ function finish([res,date]){
  let first=!passed(index),award=first?points(index):0
  S.done[key]=true;(S.days[today]??={})[key]=true;save();bar()
  r.innerHTML=`<b class="good">All ${res.length} tests passed!</b>`
- let advance=index<39&&page==='Learn',milestone=index<40&&index%5===4
- pop(index===39?'Path complete!':milestone?'World complete!':first?'You did it!':'Great practice!',`${award?'+'+award+' XP · ':''}${streak} day streak<br>${milestone?'You earned the '+W[Math.floor(index/5)].title+' badge.':index===0?'You just made the computer speak. Next, let’s make it listen.':'All tests passed. Nice work!'}`,`<button class="secondary" onclick="closePop()">Review</button><button class="primary" onclick="${advance?'openLesson('+(index+1)+')':'home(page)'}">${advance?'Next step':page} ${icon('right')}</button>`)
- effect(milestone?'badge':'done');burst()
- say(milestone?'World complete! You earned a new badge.':award?'Well done! You earned '+award+' experience points.':'Nice practice! All tests passed.')
+ if(page==='Learn')return finishWorkout(award,first)
+ pop(first?'Solved!':'Great practice!',`${award?'+'+award+' XP · ':''}${streak} day streak<br>All tests passed.`,`<button class="secondary" onclick="closePop()">Review</button><button class="primary" onclick="home('Practice')">Practice ${icon('right')}</button>`)
+ effect('done');burst()
+ say(award?'Well done! You earned '+award+' experience points.':'Nice practice! All tests passed.')
  return
  }
  r.scrollIntoView({block:'nearest'})

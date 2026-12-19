@@ -1,0 +1,110 @@
+/* Course map */
+.unitNav{display:flex;align-items:center;gap:9px;margin:20px 0 26px}
+.unitNav button{background:#24333a;color:#c3d1d7;min-width:43px;height:42px;font-size:15px;padding:10px 14px}
+.unitNav button span{display:none}.unitNav button.on{background:#c5b7ff;color:#271d4c;flex:1;font-weight:bold}
+.unitNav .on span{display:inline}
+.trail{position:relative;margin-bottom:20px;padding:5px 0 12px;border-radius:28px;background:radial-gradient(#24333b 1px,transparent 1px) 0 0/18px 18px}
+.station{position:relative;width:calc(100% - var(--shift));margin:0 0 18px var(--shift);padding:10px 16px 10px 12px;min-height:96px;gap:22px;text-align:left;border-radius:27px;background:#19262c;color:#b3c5cc;font-size:14px}
+.orb{position:relative;display:grid;place-items:center;flex:none;width:72px;height:65px;margin:0 4px 6px;background:#314650;color:#c7d8df;border-radius:50%;box-shadow:0 6px #233640,inset 0 3px #ffffff16}
+.orb:after{content:"";position:absolute;top:8px;left:18px;width:18px;height:6px;border-radius:100%;background:#ffffff46;transform:rotate(-19deg)}
+.orb svg{width:29px;height:29px;stroke-width:2.5}
+.station b{display:block;color:#f5feff;font-size:19px;letter-spacing:-.3px;margin:4px 0}
+.station .label{color:#9fb5c0;font-size:11px}
+.station.todayStep{background:linear-gradient(110deg,#1e4941,#162f31);border:1px solid #4fbc9c}
+.todayStep .label,.finished .label{color:#88f3c9}
+.todayStep .orb{background:#68edba;color:#145541;box-shadow:0 6px #28a982,0 0 0 6px #84ffdc25}
+.todayStep .orb svg{fill:currentColor}
+.finished .orb{background:#ffdb78;color:#704916;box-shadow:0 6px #bd883a}
+.station .primary{white-space:nowrap;color:#12382f}.station:hover{filter:brightness(1.15)}
+.station:active .orb{transform:translateY(4px)}
+.station:not(:last-child):before{content:"";position:absolute;top:97%;height:25px;left:68px;border-left:4px dashed #536b74;transform:rotate(-22deg)}
+.station:nth-child(6n+3):before,.station:nth-child(6n+4):before,.station:nth-child(6n):before{transform:rotate(22deg);left:33px}
+/* Study view */
+.bookBar{padding:16px 0}.studyGrid{display:grid;grid-template-columns:268px minmax(0,1fr);gap:26px;align-items:start}
+.contents{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding:18px}
+.contents .avatar{width:48px;height:48px;border-radius:14px}
+.contents .meter{margin:15px 0}
+.contents button{display:flex;width:100%;justify-content:start;gap:10px;color:#c1d1d9;text-align:left;font-size:14px;line-height:1.3;padding:8px;border-radius:13px}
+.contents button:hover{background:#2c4747;color:var(--mint)}
+.contents button span{display:grid;place-items:center;background:#2f4349;color:#b5f8da;min-width:24px;height:24px;border-radius:50%;font-size:12px}
+.contents button svg{width:23px;color:#8cf6d1}
+.reading{min-width:0;padding-bottom:60px}
+.intro{padding:27px 32px;background:radial-gradient(ellipse at right bottom,#2e4e5d,transparent 75%),#1b3937;border-radius:26px;margin-bottom:20px}
+.intro h1{margin:9px 0;font-size:33px}.intro p{max-width:630px;color:#d2eae3;font-size:16px}.intro button{margin-top:14px}
+.note,.checkpoint{padding:24px 30px;scroll-margin-top:18px}
+.note p,.checkpoint p{font-size:17px;color:#d1dfe3;line-height:1.72;margin-top:13px}
+.note pre{margin:17px 0 0;padding:18px 22px;color:#ffe29b;font:18px/1.55 "Ubuntu Mono",monospace;background:#0c171f;border-left:3px solid #89efce;border-radius:8px 16px 16px 8px}
+.note h2,.checkpoint h2{font-size:21px;line-height:1.22;letter-spacing:-.35px}
+.bubble,.speakNote{display:grid;place-items:center;min-width:39px;height:39px;border-radius:15px;color:#94f5ce;background:#294942;font-weight:bold}
+.speakNote{border-radius:24px;color:#d2c7ff;background:#363653;white-space:nowrap}
+.checkpoint{border:1px solid #716796;background:#272a42}.checkpoint .label{color:#d6cbff}
+.checkpoint h2{margin:13px 0 15px}
+.option,.taskButton,.answer{display:flex;justify-content:flex-start;align-items:center;width:100%;padding:15px 19px;border-radius:18px;background:#363b59;margin:8px 0;text-align:left;gap:13px;font-size:16px}
+.option:hover{background:#474e74}.option.miss{background:#653b46}.checkpoint .secondary{margin-top:14px}
+#workout{margin-top:34px;scroll-margin-top:18px}
+#workout>p{margin:10px 0 19px}.taskButton{background:#203138;margin:10px 0;padding:18px;line-height:1.4}
+.taskButton:hover:not(:disabled){background:#29463f}.taskButton:disabled{opacity:.65}
+.taskButton small{display:block;font-weight:400;font-size:14px;line-height:1.4;margin-top:3px}
+.more{margin-top:25px}.reading>.card:last-child{margin:0}
+#exercise:not(:empty){margin-top:25px;scroll-margin-top:10px}
+.studyGrid.editing .lesson{grid-template-columns:1fr}
+.studyGrid.editing .lesson h1{font-size:22px}
+.studyGrid.editing #reply{font-size:15px}
+.studyGrid.editing .editor{margin-bottom:180px}
+@media(max-width:970px){
+ .studyGrid{grid-template-columns:200px minmax(0,1fr);gap:15px}.contents{padding:12px}.contents button{font-size:13px;padding:7px 3px}
+ .unitNav{gap:6px}.unitNav button{padding:8px;min-width:34px;font-size:13px}.station{gap:10px;padding-right:11px}.station b{font-size:17px}
+ .orb{width:55px;height:50px}.intro,.note,.checkpoint{padding:20px}.note p{font-size:16px}
+ .station .primary{padding:9px 11px}.station .primary svg{display:none}
+}
+/* Dark Material surfaces and semantic accents */
+:root{color-scheme:dark;--green:#a1d6ad;--soft:#213c2a;--red:#e6a19b;--rose:#482c2b;--base:#101111;--card:#1a1c1b;--raised:#252826}
+body{--mint:var(--green);--panel:var(--card);--line:#393d3a;--dim:#b4bcb6;background:var(--base);color:#e7eae6;font-family:Roboto,"Noto Sans",Ubuntu,sans-serif}
+button{font-weight:500}header{background:#161817;border-bottom:1px solid #262927}
+.brand{letter-spacing:-.85px}h1,h2,h3,.station b{font-weight:600}
+button:focus-visible,summary:focus-visible,input:focus-visible,#code:focus{outline-color:var(--green)}
+nav .active,.sound,.chip,.bubble,.speakNote,.contents button span,.contents button:hover,.lesson .listen,.demo,.done .tile,.day.hit div,.unitNav button.on,.labIcon{background:var(--soft);color:#b4e2bc}
+.meter,.day div,.tile,.prefs input[type=checkbox]{background:#333734}
+.meter div,.primary,.current .tile,.prefs input:checked,.modes .selected{background:var(--green);color:#102f1a}
+.primary:hover,.jump:hover span{background:#b5dfb8!important}
+.orange,.bad,.day.today,.badge .tile{color:var(--red)}.gold,.reward{color:#d8c495}
+.day.today div{border-color:var(--red)}.day.hit div{background:var(--rose);color:#f6c2bd}
+.switch,.modes,.stage,.prefs select,.lab input,.code,textarea,pre,#code,#stdin{background:#101211;border-color:#3b403c;color:#e3e9e1}
+.switch .selected,.secondary,.option,#library button,#search,.unitNav button,.answer,.cells b{background:#2b302c;color:#dce4dc}
+.card,.block,.station{border:1px solid #2a2d2b}
+.row:hover,.block:hover,.secondary:hover,#library button:hover,.option:hover,.taskButton:hover:not(:disabled){background:#343934}
+.switch button:not(.selected){color:#b6bdb6}
+.hero{background:#1b2a1f}.hero:after{background:linear-gradient(90deg,#172c1d 0%,#172c1dee 25%,#172c1da6 46%,transparent 72%)}
+.hero p,.hero h2,.intro p{color:#e4ede3;text-shadow:none}
+.jump span{background:#e4efe1;color:#17291d}
+.trail{background:radial-gradient(#282c29 1px,transparent 1px) 0 0/19px 19px}
+.station{background:var(--card);color:var(--dim);padding-left:17px;min-height:104px}
+.station b{color:#e3e8e3;letter-spacing:-.45px}.station .label,.contents button,.station small,.modes button{color:var(--dim)}
+.station:not(:last-child):before{border-color:#424944}
+.station.todayStep{border:1px solid #6a9772;background:#1d3224}
+.station .primary{color:#122e18}.todayStep .label,.finished .label,.contents button svg,#library summary,.good,.answer,.checkpoint .label{color:var(--green)}
+.orb{background:#353c37;box-shadow:0 5px #262b28,inset 0 2px #ffffff12;color:#c2cbc4}
+.todayStep .orb,.finished .orb{background:var(--green);color:#21452a;box-shadow:0 5px #608c67,0 0 0 5px #a4d7a51c}
+.labLink{background:#2c201f;color:#f3ded9;border-color:#48312f}.labLink small{color:#cbb7b4}.labIcon,.talking .listen,.talking .speakNote:focus{background:var(--rose);color:#f1b4ac}
+.intro{background:linear-gradient(113deg,#243b2a,#1b2920)}.checkpoint{background:#19231c;border:1px solid #465d4b}
+.note p,.checkpoint p,.lesson p,.stage p,.popup p,.lab label,.choices button{color:#cbd1cb}
+.note pre,.stage pre{color:#d6e7d4;background:#101211;border-color:#729f7a}
+.taskButton,#reply{background:#202521}.choices button,.editor,.secondary{border-color:#424843}
+.option.miss{background:var(--rose);color:#f7b7b0}.option.miss:after{content:"Try again";margin-left:auto}
+.playground{background:linear-gradient(155deg,#223128,#181b19 70%)}
+.cells .focusCell{background:var(--green);box-shadow:0 4px #55765b;color:#102814}
+.prefs input[type=range]{accent-color:var(--green)}.prefs label{border-color:#393d39}
+.prefs select{background:#2a4130;color:#d0ead6}.prefs label:has(select):after{color:#d0ead6}
+.toast{background:#e3e8e1;color:#202421}.overlay{background:#090b09df}
+.reader{background:#111412;padding:20px;border-radius:18px;border:1px solid #333934;margin:18px 0 0}
+.reader pre{padding:0;margin:0 0 12px;border:0;background:none;font:18px/2.2 "Ubuntu Mono",monospace;overflow:visible}
+.token{font:inherit;line-height:1.4;color:#c6dec8;padding:3px 5px;border-radius:7px;background:#28332a;margin-right:2px}
+.token:hover,.token[aria-pressed=true]{background:#b2d8b7;color:#153620}
+.token.literal{color:#f0b9ae;background:#412c28}.token.literal[aria-pressed=true]{background:#e4ada5;color:#381919}
+.reader .explainToken{font-size:15px;line-height:1.65;color:#d7ded7;border-top:1px solid #343935;padding-top:14px;min-height:66px}
+.reader .explainToken b{color:var(--green)}
+.reading .contents button{color:var(--dim)}
+.contents button.here{color:#c3e8c6;background:#28412d}
+.contents button.here span{background:#a1d6ad;color:#142c19}
+#workout .more{margin:18px 0;color:#c3d4c7;font-size:15px}
+@media(max-width:980px){.unitNav .on span{font-size:12px}.station{gap:11px}.station b{font-size:16px}.station .primary{font-size:13px}.unitNav .on{padding-inline:10px}.note h2{font-size:18px}.bar{gap:5px}.stats{font-size:14px}.studyGrid{grid-template-columns:210px minmax(0,1fr)}}
